@@ -279,9 +279,11 @@ def parse_dan(
     ):
         if is_optical_thickness:
             n_at_1um = _resolve_n_at_1um(mat_spec, materials)
-            phys_thickness = (h_val / n_at_1um) * (lambda_main / 4.0)
+            phys_thickness = h_val / n_at_1um
         else:
             phys_thickness = h_val
+
+        phys_thickness *= lambda_main / 4.0
 
         layers.append(
             DanLayer(

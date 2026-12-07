@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+TRANSLATIONS: dict[str, dict[str, str]] = {
+    "en": {
+        "app_title": "Film Optics Analyzer",
+        "lang_label": "Language:",
+        "tab_materials": "1. Materials Database",
+        "tab_spectrum": "2. Structure & Optimization",
+        "tab_stability": "3. Derivatives & Monte Carlo",
+        "btn_load_mat": "Load Material.dat...",
+        "btn_load_dan": "Load .dan Project...",
+        "btn_optimize": "Optimize Thicknesses",
+        "btn_run_mc": "Run Monte Carlo",
+        "col_name": "Material",
+        "col_const_n": "Const n",
+        "col_const_k": "Const k",
+        "col_points": "Table Pts",
+        "col_geom_d": "Geom d (um)",
+        "col_opt_d": "Opt d (um)",
+        "col_qw": "Opt (lambda/4)",
+        "col_d1": "dQ/dd",
+        "col_d2": "d2Q/dd2",
+        "target_label": "Target:",
+        "goal_label": "Goal (%):",
+        "sigma_label": "Sigma (um):",
+        "attempts_label": "Attempts:",
+        "legacy_t_bug": "Legacy T weight (vT)",
+        "status_ready": "Ready",
+    },
+    "ru": {
+        "app_title": "Анализатор оптических покрытий",
+        "lang_label": "Язык:",
+        "tab_materials": "1. База материалов",
+        "tab_spectrum": "2. Структура и оптимизация",
+        "tab_stability": "3. Производные и Monte Carlo",
+        "btn_load_mat": "Загрузить Material.dat...",
+        "btn_load_dan": "Загрузить проект .dan...",
+        "btn_optimize": "Оптимизировать толщины",
+        "btn_run_mc": "Запустить Monte Carlo",
+        "col_name": "Материал",
+        "col_const_n": "Const n",
+        "col_const_k": "Const k",
+        "col_points": "Точек табл.",
+        "col_geom_d": "Геом. d (мкм)",
+        "col_opt_d": "Опт. d (мкм)",
+        "col_qw": "Опт. (lambda/4)",
+        "col_d1": "dQ/dd",
+        "col_d2": "d2Q/dd2",
+        "target_label": "Цель:",
+        "goal_label": "Значение (%):",
+        "sigma_label": "Сигма (мкм):",
+        "attempts_label": "Попыток:",
+        "legacy_t_bug": "Совм. вес T (vT)",
+        "status_ready": "Готово",
+    },
+}
+
+
+def tr(lang: str, key: str) -> str:
+    table = TRANSLATIONS.get(lang.lower(), TRANSLATIONS["en"])
+    return table.get(key, key)

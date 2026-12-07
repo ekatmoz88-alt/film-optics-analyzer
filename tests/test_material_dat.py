@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import struct
 from pathlib import Path
+
 import pytest
+
 from film_optics.importers.material_dat import (
     MaterialFormatError,
     load_material_dat,
@@ -22,7 +24,7 @@ def _pack_extended(value: float) -> bytes:
     while v < 1.0:
         v *= 2.0
         exp -= 1
-    mant = int(round(v * (1 << 63)))
+    mant = round(v * (1 << 63))
     return b"\x05" + struct.pack("<QH", mant, sign | exp)
 
 

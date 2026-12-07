@@ -41,11 +41,11 @@ def test_parse_dan_physical_thickness_and_reverse():
     assert len(project.layers) == 2
     assert project.layers[0].material == pytest.approx(1.5)
     assert project.layers[0].raw_thickness == pytest.approx(0.2)
-    assert project.layers[0].thickness == pytest.approx(0.2)
+    assert project.layers[0].thickness == pytest.approx(0.2 * 3.0 / 4.0)
 
     assert project.layers[1].material == pytest.approx(2.0)
     assert project.layers[1].raw_thickness == pytest.approx(0.1)
-    assert project.layers[1].thickness == pytest.approx(0.1)
+    assert project.layers[1].thickness == pytest.approx(0.1 * 3.0 / 4.0)
 
 
 def test_parse_dan_numeric_optical_thickness():
