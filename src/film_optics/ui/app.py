@@ -40,15 +40,26 @@ class FilmOpticsWindow(QMainWindow):
         self.materials = {}
         self.project = None
 
-        self.tabs = QTabWidget()
-        self.setCentralWidget(self.tabs)
+        central = QWidget()
+        root_layout = QVBoxLayout(central)
 
+        language_row = QHBoxLayout()
+        self.language_label = QLabel()
         self.language = QComboBox()
         self.language.addItem("English", "en")
         self.language.addItem("Русский", "ru")
         self.language.currentIndexChanged.connect(self.change_language)
+        language_row.addWidget(self.language_label)
+        language_row.addWidget(self.language)
+        language_row.addStretch()
+        root_layout.addLayout(language_row)
+
+        self.tabs = QTabWidget()
+        root_layout.addWidget(self.tabs)
 
         self.status = QLabel()
+        root_layout.addWidget(self.status)
+        self.setCentralWidget(central)
         self.target = QComboBox()
         self.target.addItem("Reflection (R)", QualityTarget.REFLECTION)
         self.target.addItem("Transmission (T)", QualityTarget.TRANSMISSION)
@@ -153,6 +164,7 @@ class FilmOpticsWindow(QMainWindow):
     def change_language(self):
         self.lang = self.language.currentData() or "en"
         self.setWindowTitle(tr(self.lang, "app_title"))
+        self.language_label.setText(tr(self.lang, "lang_label"))
         self.tabs.setTabText(0, tr(self.lang, "tab_materials"))
         self.tabs.setTabText(1, tr(self.lang, "tab_spectrum"))
         self.tabs.setTabText(2, tr(self.lang, "tab_stability"))
@@ -160,6 +172,27 @@ class FilmOpticsWindow(QMainWindow):
         self.project_button.setText(tr(self.lang, "btn_load_dan"))
         self.optimize_button.setText(tr(self.lang, "btn_optimize"))
         self.mc_button.setText(tr(self.lang, "btn_run_mc"))
+
+        self.material_table.setHorizontalHeaderLabels([
+            tr(self.lang, "col_name"),
+            tr(self.lang, "col_const_n"),
+            tr(self.lang, "col_const_k"),
+            tr(self.lang, "col_points"),
+        ])
+
+        self.film_table.setHorizontalHeaderLabels([
+            tr(self.lang, "col_name"),
+            tr(self.lang, "col_geom_d"),
+            tr(self.lang, "col_opt_d"),
+            tr(self.lang, "col_qw"),
+        ])
+
+        self.analysis_output.setHorizontalHeaderLabels([
+            tr(self.lang, "col_layer"),
+            tr(self.lang, "col_d1"),
+            tr(self.lang, "col_d2"),
+        ])
+
         self.status.setText(tr(self.lang, "status_ready"))
 
     def load_materials(self):
