@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
 import math
+from collections.abc import Sequence
 
 Point2D = tuple[float, float]
 DispersionRow = tuple[float, float, float]
