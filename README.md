@@ -59,7 +59,7 @@ See the individual reports for data sources and limitations.
 
 ## Continuous integration
 
-GitHub Actions is configured for Python 3.11 and 3.12. A successful remote CI run has not yet been confirmed.
+GitHub Actions runs Ruff, the test suite, and Python source compilation on Python 3.11 and 3.12 for pushes and pull requests targeting `main`. A successful remote run is confirmed: [CI run #6](https://github.com/ekatmoz88-alt/film-optics-analyzer/actions/runs/48145429931) passed for commit `cc43800`.
 
 ## Data provenance and licensing
 
