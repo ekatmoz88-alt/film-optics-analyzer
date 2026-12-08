@@ -1,7 +1,7 @@
 # Film Optics Analyzer
 
-[![CI](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/ci.yml/badge.svg)](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/ci.yml)
-[![Release](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/release.yml/badge.svg)](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/release.yml)
+[![CI](https://github.com/film-optics-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/film-optics-analyzer/actions/workflows/ci.yml)
+[![Release](https://github.com/film-optics-analyzer/actions/workflows/release.yml/badge.svg)](https://github.com/film-optics-analyzer/actions/workflows/release.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 
 Desktop and CLI engineering suite for transfer-matrix simulation, sensitivity analysis, tolerance modeling, and optimization of multilayer optical thin-film coatings.
