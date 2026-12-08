@@ -1,8 +1,8 @@
 # Film Optics Analyzer (Анализатор оптических покрытий)
 
-[![CI](https://github.com)](https://github.com)
-[![Release](https://github.com)](https://github.com)
-![Python 3.11+](https://shields.io)
+[![CI](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/ci.yml/badge.svg)](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/ci.yml)
+[![Release](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/release.yml/badge.svg)](https://https://github.comekatmoz88-alt/film-optics-analyzer/actions/workflows/release.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 
 Инженерное настольное и консольное приложение для матричного моделирования, анализа чувствительности, расчёта производственных допусков и оптимизации многослойных оптических покрытий.
 
