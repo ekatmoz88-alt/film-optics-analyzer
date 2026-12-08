@@ -1,0 +1,13 @@
+{
+  "id": "filmmgr-case-22",
+  "source": "FilmMgr historical archive (6-layer equivalent beamsplitter)",
+  "dan_file": "reference-data/metadata/22.dan",
+  "expected_spectrum": "reference-data/expected-results/22.txt",
+  "encoding": "cp1251",
+  "points": 99,
+  "wavenumber_range_cm1": [
+    8000,
+    25000
+  ],
+  "notes": "Equivalent=1, Optical_Thickness=1, Lambdamkm=0, lossless constant refractive indices N1..N6."
+}

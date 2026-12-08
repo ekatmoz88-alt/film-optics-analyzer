@@ -68,7 +68,23 @@ def resolve_plus_ik(
 
 
 def get_wavelength_grid(project: DanProject) -> NDArray[np.float64]:
-    """Exact equivalent of GetLambdaArr[dan] from solution.v01112.nb."""
+    """Build the wavelength grid using the units and order in the DAN file."""
+    if project.lambdamkm == 0:
+        # FilmMgr samples uniformly in wavenumber (cm-1), not in wavelength.
+        nu_begin = project.raw_lambda_begin
+        nu_end = project.raw_lambda_end
+        if nu_begin is None or nu_end is None:
+            raise ValueError(
+                "Raw LambdaB/LambdaE values are required when Lambdamkm=0"
+            )
+        if project.spectr_points == 1:
+            wavenumbers = np.array([nu_begin], dtype=np.float64)
+        else:
+            wavenumbers = np.linspace(
+                nu_begin, nu_end, project.spectr_points, dtype=np.float64
+            )
+        return 10000.0 / wavenumbers
+
     if project.spectr_points == 1:
         return np.array([project.lambda_begin], dtype=np.float64)
     return np.linspace(

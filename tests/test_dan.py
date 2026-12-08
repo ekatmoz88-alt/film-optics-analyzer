@@ -62,10 +62,15 @@ def test_missing_main_section():
         parse_dan(text)
 
 
-def test_unsupported_wavelength_units():
+def test_parse_wavenumber_units():
     text = SAMPLE_DAN.replace("Lambdamkm=1", "Lambdamkm=0")
-    with pytest.raises(DanFormatError):
-        parse_dan(text)
+    project = parse_dan(text)
+
+    assert project.lambdamkm == 0
+    assert project.raw_lambda_begin == pytest.approx(2.0)
+    assert project.raw_lambda_end == pytest.approx(5.0)
+    assert project.lambda_begin == pytest.approx(2000.0)
+    assert project.lambda_end == pytest.approx(5000.0)
 
 
 def test_named_material_optical_thickness():
@@ -103,3 +108,50 @@ def test_parse_dan_path_windows_1251(tmp_path):
 
     assert project.sections["Refer"]["Note"] == "Тест кодировки Windows-1251"
     assert len(project.layers) == 2
+
+
+def test_unsupported_lambdamkm_value():
+    text = SAMPLE_DAN.replace("Lambdamkm=1", "Lambdamkm=2")
+
+    with pytest.raises(DanFormatError, match="Unsupported Lambdamkm=2"):
+        parse_dan(text)
+
+
+def test_equivalent_one_prefers_numeric_n_over_material_name():
+    text = (
+        SAMPLE_DAN.replace("N1=2.0", "Material1=ZnSe\nN1=2.4")
+        .replace("N2=1.5", "Material2=As2S3\nN2=2.3")
+        .replace("Optical_Thickness=0", "Optical_Thickness=1")
+    )
+
+    project = parse_dan(text)
+
+    assert project.layers[0].material == pytest.approx(2.3)
+    assert project.layers[1].material == pytest.approx(2.4)
+
+
+def test_extra_layer_entries_are_reported():
+    text = SAMPLE_DAN.replace(
+        "H2=0.2",
+        "H2=0.2\nMaterial3=Extra\nH3=0.3",
+    )
+    project = parse_dan(text)
+
+    assert len(project.layers) == 2
+    assert len(project.warnings) == 1
+    assert "beyond FilmsCount=2" in project.warnings[0]
+    assert "Material3" in project.warnings[0]
+
+
+def test_empty_layer_slot_is_reported():
+    text = SAMPLE_DAN.replace(
+        "N1=2.0\nH1=0.1",
+        "H1=0.1",
+    )
+    project = parse_dan(text)
+
+    assert len(project.layers) == 1
+    assert any(
+        "Layer 1" in warning and "is empty" in warning
+        for warning in project.warnings
+    )

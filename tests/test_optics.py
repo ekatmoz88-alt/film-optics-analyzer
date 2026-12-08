@@ -154,3 +154,30 @@ def test_dan_spectrum_and_films_table() -> None:
     assert np.allclose(
         spec.reflectance_pct + spec.transmittance_pct, 100.0
     )
+
+
+def test_wavenumber_grid_is_uniform_in_wavenumber():
+    from film_optics.core.spectrum import get_wavelength_grid
+    from film_optics.importers.dan import parse_dan
+
+    dan_text = (
+        "[Main]\n"
+        "Space=Air\n"
+        "Block=Glass\n"
+        "LambdaMain=1.0\n"
+        "LambdaB=8000\n"
+        "LambdaE=25000\n"
+        "SpectrPoints=5\n"
+        "Lambdamkm=0\n"
+        "[Films]\n"
+        "FilmsCount=0\n"
+        "Equivalent=0\n"
+        "Optical_Thickness=0\n"
+    )
+
+    project = parse_dan(dan_text)
+    grid = get_wavelength_grid(project)
+
+    assert np.allclose(grid, 10000.0 / np.linspace(8000.0, 25000.0, 5))
+    assert grid[0] == pytest.approx(1.25)
+    assert grid[-1] == pytest.approx(0.4)

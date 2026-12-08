@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,6 +38,10 @@ class DanProject:
     lambda_end: float
     spectr_points: int
     sections: dict[str, dict[str, str]]
+    lambdamkm: int = 1
+    raw_lambda_begin: float | None = None
+    raw_lambda_end: float | None = None
+    warnings: tuple[str, ...] = ()
 
 
 def _parse_sections(text: str) -> dict[str, dict[str, str]]:
@@ -209,19 +214,33 @@ def parse_dan(
         raise DanFormatError(f"LambdaMain must be positive, got {lambda_main}")
 
     lambdamkm = _parse_int(_get(sections, "Lambdamkm"), "Lambdamkm")
-    if lambdamkm != 1:
+    if lambdamkm not in (0, 1):
         raise DanFormatError(
-            f"Unsupported Lambdamkm={lambdamkm}; only Lambdamkm=1 (micrometers) is supported"
+            f"Unsupported Lambdamkm={lambdamkm}; expected 0 (cm-1) or 1 (micrometers)"
         )
 
-    lambda_begin = _parse_float(_get(sections, "LambdaB"), "LambdaB")
-    lambda_end = _parse_float(_get(sections, "LambdaE"), "LambdaE")
+    raw_lambda_begin = _parse_float(_get(sections, "LambdaB"), "LambdaB")
+    raw_lambda_end = _parse_float(_get(sections, "LambdaE"), "LambdaE")
     spectr_points = _parse_int(_get(sections, "SpectrPoints"), "SpectrPoints")
 
-    if lambda_begin <= 0.0 or lambda_end <= 0.0 or lambda_end < lambda_begin:
+    if raw_lambda_begin <= 0.0 or raw_lambda_end <= 0.0:
         raise DanFormatError(
-            f"Invalid spectral range: LambdaB={lambda_begin}, LambdaE={lambda_end}"
+            f"Invalid spectral range: LambdaB={raw_lambda_begin}, LambdaE={raw_lambda_end}"
         )
+
+    if lambdamkm == 1:
+        if raw_lambda_end < raw_lambda_begin:
+            raise DanFormatError(
+                f"Invalid spectral range: LambdaB={raw_lambda_begin}, LambdaE={raw_lambda_end}"
+            )
+        lambda_begin = raw_lambda_begin
+        lambda_end = raw_lambda_end
+    else:
+        wavelength_1 = 10000.0 / raw_lambda_begin
+        wavelength_2 = 10000.0 / raw_lambda_end
+        lambda_begin = min(wavelength_1, wavelength_2)
+        lambda_end = max(wavelength_1, wavelength_2)
+
     if spectr_points <= 0:
         raise DanFormatError(
             f"SpectrPoints must be positive, got {spectr_points}"
@@ -250,6 +269,20 @@ def parse_dan(
         )
     is_optical_thickness = opt_thick_flag == 1
 
+    warnings: list[str] = []
+
+    extra_entries = []
+    for key in films_sec:
+        match = re.fullmatch(r"(?:material|n|h)(\d+)", key, re.IGNORECASE)
+        if match and int(match.group(1)) > films_count:
+            extra_entries.append(key)
+
+    if extra_entries:
+        warnings.append(
+            f"Section [Films] contains entries beyond FilmsCount={films_count}: "
+            + ", ".join(sorted(extra_entries, key=str.casefold))
+        )
+
     raw_layers: list[tuple[str | float, float]] = []
 
     for idx in range(1, films_count + 1):
@@ -261,6 +294,10 @@ def parse_dan(
         )
 
         if not mat_val.strip() and not n_val.strip():
+            warnings.append(
+                f"Layer {idx} in [Films] is empty "
+                f"(neither Material{idx} nor N{idx} is set)"
+            )
             continue
 
         h_key = f"H{idx}"
@@ -272,8 +309,10 @@ def parse_dan(
                 f"Thickness {h_key} must be non-negative, got {h_val}"
             )
 
-        if mat_val.strip():
-            mat_spec: str | float = mat_val.strip()
+        if equivalent == 1 and n_val.strip():
+            mat_spec: str | float = _parse_float(n_val, f"N{idx}")
+        elif mat_val.strip():
+            mat_spec = mat_val.strip()
         else:
             mat_spec = _parse_float(n_val, f"N{idx}")
 
@@ -308,4 +347,8 @@ def parse_dan(
         lambda_end=lambda_end,
         spectr_points=spectr_points,
         sections={sec: dict(vals) for sec, vals in sections.items()},
+        lambdamkm=lambdamkm,
+        raw_lambda_begin=raw_lambda_begin,
+        raw_lambda_end=raw_lambda_end,
+        warnings=tuple(warnings),
     )
