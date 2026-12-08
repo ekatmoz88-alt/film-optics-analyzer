@@ -28,7 +28,7 @@ flowchart TD
 
     subgraph Analysis["Анализ"]
         Q["analysis/quality.py"]
-        DER["analysis/derivatives.py"]
+        DER["Derivative analysis"]
         OPT["optimization/local.py<br/>L-BFGS-B"]
         MC["simulation/monte_carlo.py"]
     end
@@ -73,7 +73,7 @@ flowchart TD
 | `core/transfer_matrix.py` | Расчёт энергетических коэффициентов отражения и пропускания |
 | `core/spectrum.py` | Построение сетки длин волн и спектра проекта |
 | `analysis/quality.py` | Функция качества по целевому R или T |
-| `analysis/derivatives.py` | Производные функции качества по толщине слоёв |
+| Анализ производных | Расчёт первых и вторых производных функции качества по толщине слоёв |
 | `optimization/local.py` | Локальная оптимизация толщин методом L-BFGS-B |
 | `simulation/monte_carlo.py` | Статистическое моделирование возмущений толщины |
 | `ui/app.py` | Настольный интерфейс |
