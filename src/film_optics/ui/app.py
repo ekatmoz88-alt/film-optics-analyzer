@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -37,10 +38,12 @@ from film_optics.core.spectrum import (
     SpectrumData,
     build_films_table,
     compute_dan_spectrum,
+    resolve_plus_ik,
 )
 from film_optics.i18n import tr
-from film_optics.importers.dan import DanProject, parse_dan
+from film_optics.importers.dan import DanLayer, DanProject, parse_dan
 from film_optics.importers.material_dat import load_material_dat
+from film_optics.importers.refractiveindex import load_refractiveindex_database
 from film_optics.importers.yaml_materials import load_legacy_materials_yaml
 from film_optics.materials.optical_material import OpticalMaterial
 from film_optics.optimization.local import optimize_thicknesses
@@ -100,7 +103,7 @@ QPushButton {
     color: #1E293B;
     border: 1px solid #CBD5E1;
     border-radius: 7px;
-    padding: 7px 14px;
+    padding: 6px 12px;
     font-weight: 600;
 }
 QPushButton:hover { background-color: #F1F5F9; border-color: #94A3B8; }
@@ -115,7 +118,7 @@ QComboBox, QDoubleSpinBox, QSpinBox, QLineEdit {
     color: #0F172A;
     border: 1px solid #CBD5E1;
     border-radius: 6px;
-    padding: 5px 9px;
+    padding: 4px 8px;
     min-height: 22px;
 }
 QComboBox:focus, QDoubleSpinBox:focus, QSpinBox:focus, QLineEdit:focus {
@@ -134,7 +137,7 @@ QHeaderView::section {
     background-color: #F1F5F9;
     color: #334155;
     font-weight: 600;
-    padding: 7px 8px;
+    padding: 6px 8px;
     border: none;
     border-bottom: 1px solid #CBD5E1;
     border-right: 1px solid #E2E8F0;
@@ -176,18 +179,19 @@ class FilmOpticsWindow(QMainWindow):
         self.materials: dict[str, OpticalMaterial] = {}
         self.project: DanProject | None = None
         self.last_spectrum: SpectrumData | None = None
+        self.baseline_spectrum: SpectrumData | None = None
         self.setStyleSheet(LIGHT_SCIENTIFIC_QSS)
 
         central = QWidget()
         central.setObjectName("RootCentral")
         root_layout = QVBoxLayout(central)
-        root_layout.setContentsMargins(14, 12, 14, 12)
-        root_layout.setSpacing(10)
+        root_layout.setContentsMargins(14, 10, 14, 10)
+        root_layout.setSpacing(8)
 
         header_card = QFrame()
         header_card.setObjectName("TopHeader")
         header_layout = QHBoxLayout(header_card)
-        header_layout.setContentsMargins(14, 10, 14, 10)
+        header_layout.setContentsMargins(14, 8, 14, 8)
 
         title_col = QVBoxLayout()
         title_col.setSpacing(2)
@@ -247,13 +251,15 @@ class FilmOpticsWindow(QMainWindow):
         self._try_autoload_default_materials()
         self.change_language()
 
+    def _repo_root(self) -> Path:
+        return Path(__file__).resolve().parents[3]
+
     def _default_yaml_path(self) -> Path | None:
-        candidate = (
-            Path(__file__).resolve().parents[3]
-            / "data"
-            / "materials"
-            / "legacy-materials.yaml"
-        )
+        candidate = self._repo_root() / "data" / "materials" / "legacy-materials.yaml"
+        return candidate if candidate.is_file() else None
+
+    def _demo_dan_path(self) -> Path | None:
+        candidate = self._repo_root() / "reference-data" / "metadata" / "22.dan"
         return candidate if candidate.is_file() else None
 
     def _try_autoload_default_materials(self) -> None:
@@ -270,17 +276,20 @@ class FilmOpticsWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 4, 0, 0)
-        layout.setSpacing(10)
+        layout.setSpacing(8)
 
         toolbar_card = QFrame()
         toolbar_card.setObjectName("Card")
         toolbar = QHBoxLayout(toolbar_card)
-        toolbar.setContentsMargins(12, 10, 12, 10)
+        toolbar.setContentsMargins(12, 8, 12, 8)
         toolbar.setSpacing(8)
 
         self.builtin_yaml_button = QPushButton()
         self.builtin_yaml_button.setObjectName("PrimaryButton")
         self.builtin_yaml_button.clicked.connect(self.load_builtin_yaml)
+
+        self.ri_info_button = QPushButton()
+        self.ri_info_button.clicked.connect(self.load_refractiveindex_info)
 
         self.yaml_material_button = QPushButton()
         self.yaml_material_button.clicked.connect(self.load_yaml_materials)
@@ -290,10 +299,11 @@ class FilmOpticsWindow(QMainWindow):
 
         self.material_search = QLineEdit()
         self.material_search.setClearButtonEnabled(True)
-        self.material_search.setMaximumWidth(260)
+        self.material_search.setMaximumWidth(240)
         self.material_search.textChanged.connect(self._refresh_material_table)
 
         toolbar.addWidget(self.builtin_yaml_button)
+        toolbar.addWidget(self.ri_info_button)
         toolbar.addWidget(self.yaml_material_button)
         toolbar.addWidget(self.material_button)
         toolbar.addStretch()
@@ -303,8 +313,8 @@ class FilmOpticsWindow(QMainWindow):
         table_card = QFrame()
         table_card.setObjectName("Card")
         table_layout = QVBoxLayout(table_card)
-        table_layout.setContentsMargins(12, 12, 12, 12)
-        self.material_table = QTableWidget(0, 4)
+        table_layout.setContentsMargins(12, 10, 12, 10)
+        self.material_table = QTableWidget(0, 5)
         _configure_table(self.material_table)
         table_layout.addWidget(self.material_table)
         layout.addWidget(table_card, stretch=1)
@@ -315,16 +325,19 @@ class FilmOpticsWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 4, 0, 0)
-        layout.setSpacing(10)
+        layout.setSpacing(8)
 
         controls_card = QFrame()
         controls_card.setObjectName("Card")
         controls = QHBoxLayout(controls_card)
-        controls.setContentsMargins(12, 10, 12, 10)
+        controls.setContentsMargins(12, 8, 12, 8)
         controls.setSpacing(8)
 
         self.project_button = QPushButton()
         self.project_button.clicked.connect(self.load_project)
+
+        self.demo_project_button = QPushButton()
+        self.demo_project_button.clicked.connect(self.load_demo_project)
 
         self.calculate_button = QPushButton()
         self.calculate_button.setObjectName("PrimaryButton")
@@ -340,10 +353,11 @@ class FilmOpticsWindow(QMainWindow):
         self.goal_label = QLabel()
 
         controls.addWidget(self.project_button)
+        controls.addWidget(self.demo_project_button)
         controls.addWidget(self.calculate_button)
         controls.addWidget(self.optimize_button)
         controls.addWidget(self.export_csv_button)
-        controls.addSpacing(10)
+        controls.addSpacing(8)
         controls.addWidget(self.target_label)
         controls.addWidget(self.target)
         controls.addWidget(self.goal_label)
@@ -362,7 +376,7 @@ class FilmOpticsWindow(QMainWindow):
         plot_card = QFrame()
         plot_card.setObjectName("Card")
         plot_layout = QVBoxLayout(plot_card)
-        plot_layout.setContentsMargins(12, 10, 12, 10)
+        plot_layout.setContentsMargins(12, 8, 12, 8)
         self.spectrum_plot = pg.PlotWidget()
         _style_plot(self.spectrum_plot, "Wavelength (um)", "Energy (%)")
         self.spectrum_plot.addLegend(offset=(12, 12))
@@ -372,12 +386,36 @@ class FilmOpticsWindow(QMainWindow):
         table_card = QFrame()
         table_card.setObjectName("Card")
         table_layout = QVBoxLayout(table_card)
-        table_layout.setContentsMargins(12, 10, 12, 10)
+        table_layout.setContentsMargins(12, 8, 12, 8)
         table_layout.setSpacing(6)
 
+        builder_row = QHBoxLayout()
+        builder_row.setSpacing(8)
         self.stack_title = QLabel()
         self.stack_title.setObjectName("SectionTitle")
-        table_layout.addWidget(self.stack_title)
+
+        self.layer_material_combo = QComboBox()
+        self.layer_material_combo.setMinimumWidth(190)
+
+        self.layer_qw_spin = QDoubleSpinBox()
+        self.layer_qw_spin.setRange(0.01, 50.0)
+        self.layer_qw_spin.setDecimals(3)
+        self.layer_qw_spin.setSingleStep(0.1)
+        self.layer_qw_spin.setValue(1.0)
+
+        self.add_layer_button = QPushButton()
+        self.add_layer_button.clicked.connect(self.add_layer_to_stack)
+
+        self.remove_layer_button = QPushButton()
+        self.remove_layer_button.clicked.connect(self.remove_selected_layer)
+
+        builder_row.addWidget(self.stack_title)
+        builder_row.addStretch()
+        builder_row.addWidget(self.layer_material_combo)
+        builder_row.addWidget(self.layer_qw_spin)
+        builder_row.addWidget(self.add_layer_button)
+        builder_row.addWidget(self.remove_layer_button)
+        table_layout.addLayout(builder_row)
 
         self.film_table = QTableWidget(0, 4)
         _configure_table(self.film_table)
@@ -399,12 +437,12 @@ class FilmOpticsWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 4, 0, 0)
-        layout.setSpacing(10)
+        layout.setSpacing(8)
 
         controls_card = QFrame()
         controls_card.setObjectName("Card")
         controls = QHBoxLayout(controls_card)
-        controls.setContentsMargins(12, 10, 12, 10)
+        controls.setContentsMargins(12, 8, 12, 8)
         controls.setSpacing(8)
 
         self.derivative_button = QPushButton()
@@ -419,7 +457,7 @@ class FilmOpticsWindow(QMainWindow):
 
         controls.addWidget(self.derivative_button)
         controls.addWidget(self.mc_button)
-        controls.addSpacing(10)
+        controls.addSpacing(8)
         controls.addWidget(self.sigma_label)
         controls.addWidget(self.sigma)
         controls.addWidget(self.attempts_label)
@@ -432,7 +470,7 @@ class FilmOpticsWindow(QMainWindow):
         deriv_card = QFrame()
         deriv_card.setObjectName("Card")
         deriv_layout = QVBoxLayout(deriv_card)
-        deriv_layout.setContentsMargins(12, 10, 12, 10)
+        deriv_layout.setContentsMargins(12, 8, 12, 8)
         self.deriv_title = QLabel()
         self.deriv_title.setObjectName("SectionTitle")
         deriv_layout.addWidget(self.deriv_title)
@@ -444,7 +482,7 @@ class FilmOpticsWindow(QMainWindow):
         mc_card = QFrame()
         mc_card.setObjectName("Card")
         mc_layout = QVBoxLayout(mc_card)
-        mc_layout.setContentsMargins(12, 10, 12, 10)
+        mc_layout.setContentsMargins(12, 8, 12, 8)
         self.mc_title = QLabel()
         self.mc_title.setObjectName("SectionTitle")
         mc_layout.addWidget(self.mc_title)
@@ -483,6 +521,9 @@ class FilmOpticsWindow(QMainWindow):
         self.builtin_yaml_button.setText(
             "Встроенная база YAML" if is_ru else "Built-in YAML DB"
         )
+        self.ri_info_button.setText(
+            "Импорт RefractiveIndex.INFO..." if is_ru else "Import RefractiveIndex.INFO..."
+        )
         self.yaml_material_button.setText(
             "Загрузить YAML..." if is_ru else "Load YAML..."
         )
@@ -492,6 +533,9 @@ class FilmOpticsWindow(QMainWindow):
         )
 
         self.project_button.setText(tr(self.lang, "btn_load_dan"))
+        self.demo_project_button.setText(
+            "Демо-проект (22.dan)" if is_ru else "Demo Project (22.dan)"
+        )
         self.calculate_button.setText(
             "Рассчитать R/T" if is_ru else "Calculate R/T"
         )
@@ -505,6 +549,12 @@ class FilmOpticsWindow(QMainWindow):
             "Конструкция покрытия (от внешней среды к подложке)"
             if is_ru
             else "Coating Layer Stack (Ambient -> Substrate)"
+        )
+        self.add_layer_button.setText(
+            "+ Добавить слой" if is_ru else "+ Add Layer"
+        )
+        self.remove_layer_button.setText(
+            "- Удалить слой" if is_ru else "- Remove Layer"
         )
 
         self.derivative_button.setText(
@@ -530,6 +580,7 @@ class FilmOpticsWindow(QMainWindow):
                 tr(self.lang, "col_const_n"),
                 tr(self.lang, "col_const_k"),
                 tr(self.lang, "col_points"),
+                tr(self.lang, "col_source"),
             ]
         )
         self.film_table.setHorizontalHeaderLabels(
@@ -565,23 +616,35 @@ class FilmOpticsWindow(QMainWindow):
             if hasattr(self, "material_search")
             else ""
         )
+        sorted_names = sorted(self.materials.keys(), key=str.casefold)
+        if hasattr(self, "layer_material_combo"):
+            current_mat = self.layer_material_combo.currentText()
+            self.layer_material_combo.clear()
+            self.layer_material_combo.addItems(sorted_names)
+            if current_mat in self.materials:
+                self.layer_material_combo.setCurrentText(current_mat)
+
         items = [
-            mat
-            for name, mat in sorted(self.materials.items(), key=lambda x: x[0].casefold())
+            self.materials[name]
+            for name in sorted_names
             if not query or query in name.casefold()
         ]
         self.material_table.setRowCount(len(items))
         for row_idx, mat in enumerate(items):
             rec = mat.record
+            source_info = rec.references or rec.author or rec.source_path or "legacy"
+            if len(source_info) > 64:
+                source_info = source_info[:61] + "..."
             cells = [
                 rec.name,
                 f"{rec.const_n:.5g}",
                 f"{rec.const_k:.5g}",
                 str(len(rec.table)),
+                source_info,
             ]
             for col_idx, text in enumerate(cells):
                 item = QTableWidgetItem(text)
-                if col_idx > 0:
+                if col_idx in (1, 2, 3):
                     item.setTextAlignment(
                         Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
                     )
@@ -599,6 +662,26 @@ class FilmOpticsWindow(QMainWindow):
             self._refresh_material_table()
             self.status.setText(
                 f"Loaded {len(self.materials)} materials from {default_yaml.name}"
+            )
+        except (OSError, ValueError) as exc:
+            self.show_error(exc)
+
+    def load_refractiveindex_info(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            "RefractiveIndex.INFO YAML",
+            "",
+            "RefractiveIndex YAML (*.yml *.yaml);;All files (*)",
+        )
+        if not path:
+            return
+        try:
+            records = load_refractiveindex_database(Path(path))
+            for rec in records:
+                self.materials[rec.name] = OpticalMaterial(rec)
+            self._refresh_material_table()
+            self.status.setText(
+                f"Imported {len(records)} RefractiveIndex.INFO material(s) (total: {len(self.materials)})"
             )
         except (OSError, ValueError) as exc:
             self.show_error(exc)
@@ -631,6 +714,20 @@ class FilmOpticsWindow(QMainWindow):
         except (OSError, ValueError) as exc:
             self.show_error(exc)
 
+    def _open_dan_path(self, dan_path: Path) -> None:
+        self.project = parse_dan(dan_path, self.materials)
+        self.baseline_spectrum = None
+        if self.project.warnings:
+            self.dan_warning_banner.setText("Warning: " + " | ".join(self.project.warnings))
+            self.dan_warning_banner.setVisible(True)
+        else:
+            self.dan_warning_banner.setVisible(False)
+        self.opt_summary.setVisible(False)
+        self.calculate_spectrum()
+        self.status.setText(
+            f"Project: {dan_path.name} ({len(self.project.layers)} layers, lambda0={self.project.lambda_main} um)"
+        )
+
     def load_project(self) -> None:
         path, _ = QFileDialog.getOpenFileName(
             self, "FilmMgr project", "", "DAN project (*.dan);;All files (*)"
@@ -638,27 +735,91 @@ class FilmOpticsWindow(QMainWindow):
         if not path:
             return
         try:
-            self.project = parse_dan(Path(path), self.materials)
-            if self.project.warnings:
-                self.dan_warning_banner.setText("Warning: " + " | ".join(self.project.warnings))
-                self.dan_warning_banner.setVisible(True)
-            else:
-                self.dan_warning_banner.setVisible(False)
-            self.opt_summary.setVisible(False)
-            self.calculate_spectrum()
-            self.status.setText(
-                f"Project: {Path(path).name} ({len(self.project.layers)} layers, lambda0={self.project.lambda_main} um)"
-            )
+            self._open_dan_path(Path(path))
+        except (OSError, ValueError, KeyError) as exc:
+            self.show_error(exc)
+
+    def load_demo_project(self) -> None:
+        demo_path = self._demo_dan_path()
+        if demo_path is None:
+            self.show_error("Demo project reference-data/metadata/22.dan was not found.")
+            return
+        try:
+            self._open_dan_path(demo_path)
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
     def require_project(self) -> DanProject:
         if self.project is None:
-            raise ValueError("Load a .dan project first")
+            raise ValueError("Load a .dan project or add a layer first")
         return self.project
 
     def current_target(self) -> QualityTarget:
         return self.target.currentData()
+
+    def _ensure_editable_project(self) -> DanProject:
+        if self.project is not None:
+            return self.project
+        space = "Воздух" if "Воздух" in self.materials else "1.0"
+        block = "стекло" if "стекло" in self.materials else "1.52"
+        self.project = DanProject(
+            space=space,
+            block=block,
+            lambda_main=1.0,
+            equivalent=0,
+            optical_thickness=True,
+            layers=(),
+            lambda_begin=0.4,
+            lambda_end=1.2,
+            spectr_points=201,
+            sections={},
+            lambdamkm=1,
+        )
+        return self.project
+
+    def add_layer_to_stack(self) -> None:
+        try:
+            mat_name = self.layer_material_combo.currentText().strip()
+            if not mat_name:
+                raise ValueError("Select a material first")
+            qw_val = float(self.layer_qw_spin.value())
+            project = self._ensure_editable_project()
+            n_val = resolve_plus_ik(mat_name, project.lambda_main, self.materials).real
+            if n_val <= 0.0:
+                raise ValueError(f"Invalid refractive index for '{mat_name}'")
+            phys_um = qw_val * (project.lambda_main / 4.0) / n_val
+            new_layer = DanLayer(
+                material=mat_name,
+                raw_thickness=qw_val,
+                thickness=phys_um,
+            )
+            self.project = replace(project, layers=project.layers + (new_layer,))
+            self.baseline_spectrum = None
+            self.opt_summary.setVisible(False)
+            self.calculate_spectrum()
+        except (OSError, ValueError, KeyError) as exc:
+            self.show_error(exc)
+
+    def remove_selected_layer(self) -> None:
+        try:
+            project = self.require_project()
+            if not project.layers:
+                return
+            row = self.film_table.currentRow()
+            # Row 0 is ambient space, last row is substrate; layers are 1..N
+            if 1 <= row <= len(project.layers):
+                remove_idx = row - 1
+            else:
+                remove_idx = len(project.layers) - 1
+            updated_layers = (
+                project.layers[:remove_idx] + project.layers[remove_idx + 1 :]
+            )
+            self.project = replace(project, layers=updated_layers)
+            self.baseline_spectrum = None
+            self.opt_summary.setVisible(False)
+            self.calculate_spectrum()
+        except (OSError, ValueError, KeyError) as exc:
+            self.show_error(exc)
 
     def _plot_reper_points(self, project: DanProject) -> None:
         reper_sec = project.sections.get("Reper", {})
@@ -696,6 +857,16 @@ class FilmOpticsWindow(QMainWindow):
 
             self.spectrum_plot.clear()
             self.spectrum_plot.addLegend(offset=(12, 12))
+
+            if self.baseline_spectrum is not None:
+                base_order = np.argsort(self.baseline_spectrum.wavelengths_um)
+                self.spectrum_plot.plot(
+                    self.baseline_spectrum.wavelengths_um[base_order],
+                    self.baseline_spectrum.reflectance_pct[base_order],
+                    pen=pg.mkPen("#94A3B8", width=1.8, style=Qt.PenStyle.DashLine),
+                    antialias=True,
+                    name="Initial R (%)",
+                )
 
             order = np.argsort(spectrum.wavelengths_um)
             wl_sorted = spectrum.wavelengths_um[order]
@@ -775,12 +946,22 @@ class FilmOpticsWindow(QMainWindow):
 
     def optimize(self) -> None:
         try:
+            project = self.require_project()
+            if self.baseline_spectrum is None:
+                self.baseline_spectrum = compute_dan_spectrum(project, self.materials)
             result = optimize_thicknesses(
-                self.require_project(),
+                project,
                 self.materials,
                 target=self.current_target(),
                 goal_percent=self.goal.value(),
             )
+            opt_layers = tuple(
+                replace(layer, thickness=float(new_d))
+                for layer, new_d in zip(project.layers, result.optimized_thicknesses_um)
+            )
+            self.project = replace(project, layers=opt_layers)
+            self.calculate_spectrum()
+
             summary = (
                 f"Optimization Q: {result.initial_quality:.5g} -> "
                 f"{result.final_quality:.5g} | "
@@ -811,6 +992,7 @@ class FilmOpticsWindow(QMainWindow):
                     item.setTextAlignment(
                         Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
                     )
+
                     self.analysis_output.setItem(i, j, item)
             self.result.setText(
                 f"Q0 = {result.q0:.5g}  |  "
@@ -881,10 +1063,9 @@ class FilmOpticsWindow(QMainWindow):
 def main() -> int:
     app = QApplication(sys.argv)
     window = FilmOpticsWindow()
-    window.resize(1180, 840)
+    window.resize(1220, 860)
     window.show()
     return app.exec()
-
 
 
 if __name__ == "__main__":

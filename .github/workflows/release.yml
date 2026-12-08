@@ -1,0 +1,99 @@
+name: Release & Standalone Builds
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-python-dist:
+    name: Build Python wheel & sdist
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+
+      - name: Upload Python distribution artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/*
+
+  build-desktop-binaries:
+    name: Build Standalone GUI (${{ matrix.os-label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            os-label: linux-x86_64
+            sep: ":"
+            ext: ""
+          - os: windows-latest
+            os-label: windows-x86_64
+            sep: ";"
+            ext: ".exe"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package, desktop UI and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[desktop]" pyinstaller
+
+      - name: Bundle standalone GUI executable
+        run: |
+          pyinstaller --noconfirm --onefile --windowed \
+            --name "film-optics-gui-${{ matrix.os-label }}" \
+            --add-data "data/materials/legacy-materials.yaml${{ matrix.sep }}data/materials" \
+            --add-data "reference-data/metadata/22.dan${{ matrix.sep }}reference-data/metadata" \
+            src/film_optics/ui/app.py
+
+      - name: Upload standalone binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os-label }}
+          path: dist/film-optics-gui-${{ matrix.os-label }}${{ matrix.ext }}
+
+  publish-release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-python-dist, build-desktop-binaries]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*
