@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from film_optics.materials.material_lookup import resolve_material_key
 from film_optics.materials.optical_material import OpticalMaterial
 
 
@@ -145,9 +146,10 @@ def _parse_int(value: str, key: str) -> int:
         raise DanFormatError(f"Invalid integer value for '{key}': {value!r}") from exc
 
 
-def _resolve_n_at_1um(
+def _resolve_n_at_wavelength(
     material_spec: str | float,
     materials: Mapping[str, OpticalMaterial] | None,
+    wavelength_um: float,
 ) -> float:
     if isinstance(material_spec, float):
         if material_spec <= 0.0:
@@ -156,15 +158,20 @@ def _resolve_n_at_1um(
             )
         return material_spec
 
-    if materials is None or material_spec not in materials:
+    material_key = (
+        resolve_material_key(material_spec, materials)
+        if materials is not None
+        else None
+    )
+    if material_key is None:
         raise DanFormatError(
-            f"Material '{material_spec}' is required to compute optical thickness at 1.0 um"
+            f"Material '{material_spec}' is required to compute optical thickness at {wavelength_um} um"
         )
 
-    n_val, _ = materials[material_spec].refractive_index(1.0)
+    n_val, _ = materials[material_key].refractive_index(wavelength_um)
     if n_val <= 0.0 or not np.isfinite(n_val):
         raise DanFormatError(
-            f"Invalid refractive index Re(n(1.0))={n_val} for material '{material_spec}'"
+            f"Invalid refractive index Re(n({wavelength_um}))={n_val} for material '{material_spec}'"
         )
     return float(n_val)
 
@@ -243,17 +250,9 @@ def parse_dan(
         )
     is_optical_thickness = opt_thick_flag == 1
 
-    raw_materials: list[str | float] = []
-    raw_thicknesses: list[float] = []
+    raw_layers: list[tuple[str | float, float]] = []
 
     for idx in range(1, films_count + 1):
-        h_key = f"H{idx}"
-        h_val = _parse_float(
-            _get_in_section(films_sec, "Films", h_key), h_key
-        )
-        if h_val < 0.0:
-            raise DanFormatError(f"Thickness {h_key} must be non-negative, got {h_val}")
-
         mat_val = _get_in_section(
             films_sec, "Films", f"Material{idx}", required=False, default=""
         )
@@ -261,25 +260,30 @@ def parse_dan(
             films_sec, "Films", f"N{idx}", required=False, default=""
         )
 
-        if mat_val:
-            mat_spec: str | float = mat_val
-        elif n_val:
-            mat_spec = _parse_float(n_val, f"N{idx}")
-        else:
+        if not mat_val.strip() and not n_val.strip():
+            continue
+
+        h_key = f"H{idx}"
+        h_val = _parse_float(
+            _get_in_section(films_sec, "Films", h_key), h_key
+        )
+        if h_val < 0.0:
             raise DanFormatError(
-                f"Layer {idx} must specify either Material{idx} or N{idx}"
+                f"Thickness {h_key} must be non-negative, got {h_val}"
             )
 
-        raw_materials.append(mat_spec)
-        raw_thicknesses.append(h_val)
+        if mat_val.strip():
+            mat_spec: str | float = mat_val.strip()
+        else:
+            mat_spec = _parse_float(n_val, f"N{idx}")
+
+        raw_layers.append((mat_spec, h_val))
 
     layers: list[DanLayer] = []
-    for mat_spec, h_val in zip(
-        reversed(raw_materials), reversed(raw_thicknesses), strict=True
-    ):
+    for mat_spec, h_val in reversed(raw_layers):
         if is_optical_thickness:
-            n_at_1um = _resolve_n_at_1um(mat_spec, materials)
-            phys_thickness = h_val / n_at_1um
+            n_at_reference_wavelength = _resolve_n_at_wavelength(mat_spec, materials, lambda_main)
+            phys_thickness = h_val / n_at_reference_wavelength
         else:
             phys_thickness = h_val
 

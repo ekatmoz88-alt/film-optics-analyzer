@@ -8,6 +8,7 @@ from film_optics.analysis.sensitivity import compute_quality_derivatives
 from film_optics.core.spectrum import compute_dan_spectrum
 from film_optics.importers.dan import parse_dan
 from film_optics.importers.material_dat import load_material_dat
+from film_optics.importers.yaml_materials import load_legacy_materials_yaml
 from film_optics.materials.optical_material import OpticalMaterial
 from film_optics.optimization.local import optimize_thicknesses
 from film_optics.simulation.monte_carlo import run_monte_carlo
@@ -18,7 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="film-optics",
         description="Multilayer optical thin-film coating analyzer (EN/RU)",
     )
-    p.add_argument("--materials", required=True, help="Path to Material.dat")
+    p.add_argument("--materials", required=True, help="Path to Material.dat or YAML materials database")
     p.add_argument("--dan", required=True, help="Path to .dan project file")
     p.add_argument("--lang", choices=("en", "ru"), default="ru", help="Output language")
     p.add_argument("--target", choices=("R", "T"), default="R", help="Target metric R or T")
@@ -32,7 +33,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    records = load_material_dat(Path(args.materials))
+    materials_path = Path(args.materials)
+    if materials_path.suffix.lower() in (".yaml", ".yml"):
+        records = load_legacy_materials_yaml(materials_path)
+    else:
+        records = load_material_dat(materials_path)
     mats = {r.name: OpticalMaterial(r) for r in records}
     proj = parse_dan(Path(args.dan), mats)
     target = QualityTarget.REFLECTION if args.target == "R" else QualityTarget.TRANSMISSION
