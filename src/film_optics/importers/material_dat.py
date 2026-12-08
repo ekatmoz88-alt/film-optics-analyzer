@@ -10,12 +10,31 @@ class MaterialFormatError(ValueError):
 
 
 @dataclass(frozen=True)
+class MaterialDataEntry:
+    """Additional optical data entry, including RefractiveIndex.INFO data."""
+
+    kind: str
+    formula: int | None = None
+    wavelength_range: tuple[float, float] | None = None
+    coefficients: tuple[float, ...] = ()
+    table: tuple[tuple[float, ...], ...] = ()
+
+
+@dataclass(frozen=True)
 class MaterialRecord:
     name: str
     const_n: float
     const_k: float
     comments: tuple[str, ...]
     table: tuple[tuple[float, float, float], ...]
+    data_entries: tuple[MaterialDataEntry, ...] = ()
+    references: str = ""
+    notes: str = ""
+    author: str = ""
+    source_path: str = ""
+    specs: tuple[tuple[str, str], ...] = ()
+    source: dict | None = None
+    sources: tuple[dict, ...] = ()
 
 
 class DelphiReader:

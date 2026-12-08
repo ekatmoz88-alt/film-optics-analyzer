@@ -1,0 +1,3422 @@
+schema_version: 1
+database: Film Optics Analyzer legacy materials
+description: Converted from original Delphi Material.dat files. Original measurements and all source versions
+  are preserved.
+materials_count: 98
+materials:
+- name: Воздух
+  original_name: Воздух
+  source: &id001
+    format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - Среда
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Селенид цинка
+  original_name: Селенид цинка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.4
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.45
+      - 2.6
+      - 0.05
+    - - 0.5
+      - 2.55
+      - 0.005
+    - - 0.55
+      - 2.53
+      - 0.003
+    - - 0.6
+      - 2.52
+      - 0.002
+    - - 0.7
+      - 2.5
+      - 0.001
+    - - 1.0
+      - 2.43
+      - 0.001
+    - - 2.0
+      - 2.4
+      - 0.001
+    - - 5.0
+      - 2.4
+      - 0.001
+    - - 10.0
+      - 2.38
+      - 0.002
+    - - 15.0
+      - 2.36
+      - 0.002
+    - - 25.0
+      - 2.2
+      - 0.05
+    - - 35.0
+      - 1.8
+      - 0.1
+    - - 40.0
+      - 0.7
+      - 0.4
+    - - 45.0
+      - 0.7
+      - 2.6
+    - - 50.0
+      - 1.0
+      - 1.1
+- name: As2S3
+  original_name: As2S3
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.3
+    k: 0.002
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 2.65
+      - 0.05
+    - - 0.75
+      - 2.55
+      - 0.01
+    - - 1.0
+      - 2.48
+      - 0.002
+    - - 2.0
+      - 2.43
+      - 0.002
+    - - 5.0
+      - 2.41
+      - 0.002
+    - - 10.0
+      - 2.38
+      - 0.001
+- name: BaF2-пленка
+  original_name: BaF2-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 1.47
+      - 0.0002
+    - - 0.6
+      - 1.45
+      - 0.0002
+    - - 1.0
+      - 1.42
+      - 0.0002
+    - - 2.0
+      - 1.4
+      - 0.001
+    - - 2.4
+      - 1.4
+      - 0.005
+    - - 2.5
+      - 1.4
+      - 0.01
+    - - 3.0
+      - 1.4
+      - 0.05
+    - - 3.5
+      - 1.38
+      - 0.03
+    - - 4.0
+      - 1.38
+      - 0.003
+    - - 5.0
+      - 1.37
+      - 0.003
+    - - 10.0
+      - 1.35
+      - 0.005
+    - - 12.0
+      - 1.33
+      - 0.01
+    - - 14.0
+      - 1.31
+      - 0.02
+    - - 16.0
+      - 1.3
+      - 0.03
+    - - 20.0
+      - 1.2
+      - 0.07
+    - - 25.0
+      - 0.9
+      - 0.15
+    - - 30.0
+      - 0.6
+      - 0.5
+    - - 40.0
+      - 0.7
+      - 1.4
+    - - 50.0
+      - 0.9
+      - 3.0
+- name: PbF2
+  original_name: PbF2
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.6
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.74
+      - 0.002
+    - - 2.0
+      - 1.7
+      - 0.002
+    - - 5.0
+      - 1.65
+      - 0.002
+    - - 10.0
+      - 1.6
+      - 0.002
+    - - 15.0
+      - 1.57
+      - 0.005
+- name: Ge-1мм
+  original_name: Ge-1мм
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 4.0
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.6
+      - 4.2
+      - 50.0
+    - - 1.7
+      - 4.2
+      - 10.0
+    - - 1.8
+      - 4.2
+      - 2.0
+    - - 1.9
+      - 4.2
+      - 0.5
+    - - 2.0
+      - 4.12
+      - 0.05
+    - - 5.0
+      - 4.0
+      - 0.0
+    - - 10.0
+      - 4.0
+      - 0.0
+    - - 15.0
+      - 4.0
+      - 0.0
+- name: KBr
+  original_name: KBr
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.53
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Si
+  original_name: Si
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 3.57
+      - 0.0
+    - - 2.0
+      - 3.46
+      - 0.0
+    - - 5.0
+      - 3.42
+      - 0.0
+    - - 10.0
+      - 3.42
+      - 0.0
+- name: CaF2-пленка
+  original_name: CaF2-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.43
+      - 0.0
+    - - 2.0
+      - 1.35
+      - 0.0
+    - - 5.0
+      - 1.3
+      - 0.0
+    - - 10.0
+      - 1.2
+      - 0.0
+    - - 20.0
+      - 0.5
+      - 0.2
+    - - 50.0
+      - 3.0
+      - 0.1
+- name: PbTel-пленка
+  original_name: PbTel-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 4.5
+    k: 0.005
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.4
+      - 0.8
+    - - 2.0
+      - 4.4
+      - 0.5
+    - - 2.5
+      - 4.4
+      - 0.3
+    - - 2.75
+      - 4.4
+      - 0.15
+    - - 3.0
+      - 4.45
+      - 0.1
+    - - 3.3
+      - 4.5
+      - 0.05
+    - - 3.6
+      - 4.5
+      - 0.02
+    - - 4.0
+      - 4.5
+      - 0.005
+    - - 10.0
+      - 4.5
+      - 0.006
+    - - 15.0
+      - 4.5
+      - 0.02
+    - - 20.0
+      - 4.5
+      - 0.05
+    - - 40.0
+      - 4.3
+      - 0.1
+    - - 50.0
+      - 4.2
+      - 0.2
+- name: GeS
+  original_name: GeS
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.0
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Au0.5-12
+  original_name: Au0.5-12
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 0.8
+      - 1.8
+    - - 0.55
+      - 0.35
+      - 2.6
+    - - 0.6
+      - 0.2
+      - 3.2
+    - - 0.65
+      - 0.17
+      - 3.7
+    - - 1.0
+      - 0.31
+      - 5.6
+    - - 2.0
+      - 0.55
+      - 13.9
+    - - 3.0
+      - 1.17
+      - 21.0
+    - - 5.0
+      - 3.3
+      - 35.0
+    - - 8.0
+      - 7.8
+      - 54.0
+    - - 10.0
+      - 11.5
+      - 67.5
+    - - 12.0
+      - 15.4
+      - 80.0
+- name: Ag0.4-12
+  original_name: Ag0.4-12
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 11.0
+    k: 69.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 0.1
+      - 2.0
+    - - 0.6
+      - 0.1
+      - 3.7
+    - - 0.8
+      - 0.1
+      - 5.45
+    - - 0.95
+      - 0.11
+      - 6.6
+    - - 1.5
+      - 0.45
+      - 9.0
+    - - 2.0
+      - 0.65
+      - 12.0
+    - - 4.0
+      - 1.9
+      - 28.0
+    - - 6.0
+      - 4.2
+      - 42.0
+    - - 8.0
+      - 7.1
+      - 55.0
+    - - 10.0
+      - 10.0
+      - 65.0
+    - - 12.0
+      - 14.5
+      - 75.0
+- name: NaF
+  original_name: NaF
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.3
+      - 0.001
+    - - 2.0
+      - 1.3
+      - 0.002
+    - - 5.0
+      - 1.27
+      - 0.002
+    - - 10.0
+      - 1.2
+      - 0.01
+    - - 15.0
+      - 1.1
+      - 0.03
+    - - 20.0
+      - 1.0
+      - 0.07
+- name: гранат
+  original_name: гранат
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.82
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: MgF2-пленка
+  original_name: MgF2-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.37
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 1.38
+      - 0.0
+    - - 1.0
+      - 1.37
+      - 0.0
+    - - 2.0
+      - 1.36
+      - 0.0001
+    - - 2.3
+      - 1.36
+      - 0.0001
+    - - 2.7
+      - 1.36
+      - 0.02
+    - - 3.0
+      - 1.36
+      - 0.05
+    - - 3.3
+      - 1.35
+      - 0.01
+    - - 3.5
+      - 1.35
+      - 0.01
+    - - 3.7
+      - 1.35
+      - 0.001
+    - - 4.0
+      - 1.35
+      - 0.001
+    - - 7.0
+      - 1.34
+      - 0.001
+- name: Al2O3
+  original_name: Al2O3
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.72
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.7
+      - 0.0
+    - - 3.0
+      - 1.6
+      - 0.0003
+    - - 7.0
+      - 1.5
+      - 0.001
+    - - 8.0
+      - 1.2
+      - 0.01
+    - - 10.0
+      - 0.85
+      - 0.05
+    - - 12.0
+      - 0.6
+      - 0.1
+- name: ZnS-пленка
+  original_name: ZnS-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.2
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.3
+      - 2.45
+      - 0.2
+    - - 0.4
+      - 2.35
+      - 0.01
+    - - 0.5
+      - 2.3
+      - 0.001
+    - - 0.75
+      - 2.18
+      - 0.001
+    - - 2.0
+      - 2.12
+      - 0.001
+    - - 10.0
+      - 2.05
+      - 0.001
+- name: As2Se3-пленка
+  original_name: As2Se3-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 3.0
+      - 0.6
+    - - 0.6
+      - 2.98
+      - 0.25
+    - - 0.7
+      - 2.95
+      - 0.02
+    - - 0.8
+      - 2.9
+      - 0.002
+    - - 1.0
+      - 2.85
+      - 0.001
+    - - 5.0
+      - 2.75
+      - 0.001
+    - - 10.0
+      - 2.7
+      - 0.001
+- name: стекло
+  original_name: стекло
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.52
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: As2S3-пленка
+  original_name: As2S3-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 2.65
+      - 0.1
+    - - 0.5
+      - 2.55
+      - 0.02
+    - - 0.6
+      - 2.53
+      - 0.003
+    - - 0.7
+      - 2.5
+      - 0.002
+    - - 1.0
+      - 2.43
+      - 0.002
+    - - 2.0
+      - 2.4
+      - 0.002
+    - - 5.0
+      - 2.35
+      - 0.001
+    - - 10.0
+      - 2.32
+      - 0.0005
+    - - 15.0
+      - 2.3
+      - 0.001
+- name: ZnS-const
+  original_name: ZnS-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.15
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: ZnSe-const
+  original_name: ZnSe-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: BaF2-const
+  original_name: BaF2-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.42
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: PbF2-const
+  original_name: PbF2-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.65
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: MgF2-const
+  original_name: MgF2-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.36
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: PbTe-const
+  original_name: PbTe-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 5.0
+    k: 0.005
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: NaF-пленка
+  original_name: NaF-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.28
+      - 0.002
+    - - 2.0
+      - 1.27
+      - 0.002
+    - - 2.5
+      - 1.27
+      - 0.005
+    - - 3.0
+      - 1.27
+      - 0.01
+    - - 3.3
+      - 1.27
+      - 0.05
+    - - 3.5
+      - 1.27
+      - 0.01
+    - - 3.7
+      - 1.26
+      - 0.004
+    - - 4.0
+      - 1.26
+      - 0.002
+    - - 5.0
+      - 1.24
+      - 0.002
+    - - 10.0
+      - 1.23
+      - 0.002
+- name: имитатор
+  original_name: имитатор
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 2.0
+      - 4.0
+      - 0.02
+    - - 2.5
+      - 4.0
+      - 0.02
+    - - 3.0
+      - 4.0
+      - 0.1
+    - - 3.2
+      - 4.0
+      - 0.05
+    - - 3.5
+      - 4.0
+      - 0.02
+    - - 4.0
+      - 4.0
+      - 0.02
+    - - 5.0
+      - 4.0
+      - 0.02
+    - - 14.0
+      - 4.0
+      - 0.02
+- name: кварц
+  original_name: кварц
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.46
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: SrF2
+  original_name: SrF2
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.35
+      - 0.003
+    - - 2.0
+      - 1.33
+      - 0.002
+    - - 2.5
+      - 1.32
+      - 0.003
+    - - 3.0
+      - 1.31
+      - 0.05
+    - - 4.0
+      - 1.3
+      - 0.002
+    - - 6.0
+      - 1.25
+      - 0.002
+    - - 10.0
+      - 1.2
+      - 0.003
+    - - 12.0
+      - 1.18
+      - 0.005
+- name: TiO2-const 2.3
+  original_name: TiO2-const 2.3
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.3
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: CaF2 -const
+  original_name: CaF2 -const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Ni
+  original_name: Ni
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.1
+      - 1.3
+      - 1.3
+    - - 0.2
+      - 1.3
+      - 1.4
+    - - 0.4
+      - 1.7
+      - 2.7
+    - - 0.5
+      - 1.85
+      - 3.4
+    - - 0.7
+      - 2.0
+      - 4.5
+    - - 1.0
+      - 2.6
+      - 5.0
+    - - 3.0
+      - 3.5
+      - 8.0
+    - - 10.0
+      - 8.8
+      - 22.0
+- name: Al
+  original_name: Al
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.2
+      - 0.11
+      - 2.2
+    - - 0.3
+      - 0.25
+      - 3.3
+    - - 0.4
+      - 0.35
+      - 3.8
+    - - 0.5
+      - 0.5
+      - 4.6
+    - - 0.65
+      - 1.0
+      - 6.0
+    - - 0.85
+      - 1.9
+      - 6.9
+    - - 1.0
+      - 1.17
+      - 7.6
+    - - 2.0
+      - 1.75
+      - 16.0
+    - - 5.0
+      - 7.0
+      - 40.0
+    - - 10.0
+      - 26.0
+      - 65.0
+- name: Sb2S3
+  original_name: Sb2S3
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 3.1
+      - 0.1
+    - - 0.75
+      - 2.9
+      - 0.02
+    - - 1.0
+      - 2.8
+      - 0.002
+    - - 2.0
+      - 2.75
+      - 0.002
+    - - 5.0
+      - 2.65
+      - 0.002
+    - - 10.0
+      - 2.6
+      - 0.001
+- name: кварц 0.3-5 мкм
+  original_name: кварц 0.3-5 мкм
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.3
+      - 1.5
+      - 0.0001
+    - - 1.0
+      - 1.46
+      - 0.001
+    - - 3.0
+      - 1.45
+      - 0.001
+    - - 3.5
+      - 1.44
+      - 0.3
+    - - 4.0
+      - 1.4
+      - 1.0
+    - - 4.5
+      - 1.4
+      - 5.0
+    - - 5.0
+      - 1.4
+      - 20.0
+- name: Al2O3 1 мм 0.3-8 мкм
+  original_name: Al2O3 1 мм 0.3-8 мкм
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 1.59
+      - 0.0
+    - - 1.0
+      - 1.755
+      - 0.0
+    - - 5.0
+      - 1.62
+      - 1.0
+    - - 6.0
+      - 1.7
+      - 3.0
+    - - 6.5
+      - 1.7
+      - 5.0
+    - - 7.0
+      - 1.7
+      - 10.0
+    - - 8.0
+      - 1.7
+      - 100.0
+- name: LiF2  1 мм 0.3-12 vrv
+  original_name: LiF2  1 мм 0.3-12 vrv
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 1.4
+      - 0.0
+    - - 1.0
+      - 1.387
+      - 0.0
+    - - 5.0
+      - 1.32
+      - 0.3
+    - - 7.0
+      - 1.3
+      - 1.0
+    - - 8.0
+      - 1.3
+      - 3.0
+    - - 10.0
+      - 1.2
+      - 10.0
+- name: CaF2  1 мм 0.3-15vrv
+  original_name: CaF2  1 мм 0.3-15vrv
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 1.4
+      - 0.0
+    - - 5.0
+      - 1.387
+      - 0.0
+    - - 7.0
+      - 1.32
+      - 0.3
+    - - 9.0
+      - 1.3
+      - 1.0
+    - - 11.0
+      - 1.3
+      - 3.0
+    - - 15.0
+      - 1.2
+      - 10.0
+- name: ZnS-1мм
+  original_name: ZnS-1мм
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.15
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 2.1
+      - 0.0
+    - - 5.0
+      - 2.05
+      - 0.005
+    - - 10.0
+      - 2.0
+      - 0.1
+    - - 12.0
+      - 2.0
+      - 0.5
+    - - 13.0
+      - 1.9
+      - 1.0
+    - - 14.0
+      - 1.7
+      - 2.0
+    - - 15.0
+      - 1.6
+      - 4.0
+    - - 17.0
+      - 1.6
+      - 10.0
+    - - 20.0
+      - 1.6
+      - 20.0
+- name: SiO 300 град
+  original_name: SiO 300 град
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.8
+    k: 0.002
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.8
+      - 0.001
+    - - 2.0
+      - 1.7
+      - 0.0001
+    - - 3.0
+      - 1.7
+      - 0.001
+    - - 4.0
+      - 1.7
+      - 0.0001
+    - - 6.0
+      - 1.7
+      - 0.0001
+    - - 7.0
+      - 1.4
+      - 0.001
+    - - 9.0
+      - 1.0
+      - 0.7
+    - - 10.0
+      - 1.9
+      - 1.38
+    - - 10.6
+      - 2.8
+      - 1.0
+    - - 11.0
+      - 2.8
+      - 0.4
+    - - 12.0
+      - 2.0
+      - 0.2
+- name: CaF2
+  original_name: CaF2
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.43
+      - 0.0
+    - - 2.0
+      - 1.42
+      - 0.0
+    - - 5.0
+      - 1.4
+      - 0.0
+    - - 9.0
+      - 1.3
+      - 0.0
+- name: Никель
+  original_name: Никель
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 1.8
+      - 3.4
+    - - 1.0
+      - 2.6
+      - 4.3
+    - - 3.0
+      - 3.4
+      - 7.2
+    - - 7.0
+      - 5.9
+      - 15.0
+    - - 10.0
+      - 8.9
+      - 22.0
+    - - 12.0
+      - 10.0
+      - 26.0
+- name: Хром
+  original_name: Хром
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 2.8
+      - 4.7
+    - - 1.0
+      - 4.2
+      - 4.7
+    - - 2.0
+      - 4.5
+      - 7.0
+    - - 5.0
+      - 5.0
+      - 17.0
+    - - 10.0
+      - 8.0
+      - 31.0
+    - - 14.0
+      - 13.0
+      - 42.0
+- name: Al2O3  пленка
+  original_name: Al2O3  пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 1.73
+      - 0.001
+    - - 2.0
+      - 1.65
+      - 0.001
+    - - 5.0
+      - 1.6
+      - 0.002
+    - - 8.0
+      - 1.5
+      - 0.002
+    - - 10.0
+      - 0.9
+      - 0.2
+    - - 12.0
+      - 0.9
+      - 0.5
+- name: проба
+  original_name: проба
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.4
+    k: 0.01
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: медь
+  original_name: медь
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 0.9
+      - 2.4
+    - - 0.6
+      - 0.2
+      - 2.9
+    - - 0.7
+      - 0.15
+      - 4.0
+    - - 0.75
+      - 0.16
+      - 4.4
+    - - 0.8
+      - 0.17
+      - 4.8
+    - - 1.0
+      - 0.2
+      - 6.2
+    - - 1.7
+      - 0.6
+      - 10.0
+    - - 3.0
+      - 1.2
+      - 17.0
+    - - 7.0
+      - 5.0
+      - 40.0
+    - - 10.0
+      - 11.0
+      - 60.0
+    - - 12.0
+      - 15.0
+      - 70.0
+- name: Ge
+  original_name: Ge
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 4.0
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Палладий
+  original_name: Палладий
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.75
+    k: 4.2
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Ge-пленка
+  original_name: Ge-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.0
+      - 0.8
+    - - 1.5
+      - 4.0
+      - 0.2
+    - - 2.0
+      - 4.0
+      - 0.01
+    - - 2.5
+      - 4.0
+      - 0.003
+    - - 2.75
+      - 4.0
+      - 0.003
+    - - 3.0
+      - 4.0
+      - 0.01
+    - - 3.3
+      - 4.0
+      - 0.005
+    - - 3.6
+      - 4.0
+      - 0.005
+    - - 4.0
+      - 4.0
+      - 0.005
+    - - 10.0
+      - 4.0
+      - 0.005
+    - - 15.0
+      - 4.0
+      - 0.01
+    - - 20.0
+      - 4.0
+      - 0.05
+- name: Ge -film
+  original_name: Ge -film
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.0
+      - 0.5
+    - - 1.5
+      - 4.0
+      - 0.1
+    - - 2.0
+      - 4.0
+      - 0.002
+    - - 3.0
+      - 4.0
+      - 0.002
+    - - 10.0
+      - 4.0
+      - 0.002
+    - - 15.0
+      - 4.0
+      - 0.005
+- name: Те
+  original_name: Те
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.4
+      - 0.7
+    - - 2.0
+      - 4.2
+      - 0.15
+    - - 3.0
+      - 4.2
+      - 0.05
+    - - 4.0
+      - 4.2
+      - 0.01
+    - - 5.0
+      - 4.2
+      - 0.002
+    - - 10.0
+      - 4.1
+      - 0.01
+    - - 20.0
+      - 4.0
+      - 0.02
+    - - 50.0
+      - 3.8
+      - 0.1
+- name: Y2O3
+  original_name: Y2O3
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.8
+    k: 0.0
+  comments:
+  - прозрачен 0.25 - 9мкм
+  - пленки мало поглощают до 14мкм
+  - Наиболее Тугоплавкий из оксидов.
+  - Толстые пленки не стабильны как и у всех оксидов.
+  - 'Плотность 0.7-0.8 при низких Т, 0.95 и выше при '
+  - т=300-350 градС
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: ZrO2
+  original_name: ZrO2
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.0
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Sb2S3-mono
+  original_name: Sb2S3-mono
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 3.1
+      - 0.1
+    - - 0.75
+      - 2.9
+      - 0.02
+    - - 1.0
+      - 2.8
+      - 0.002
+    - - 2.0
+      - 2.75
+      - 0.002
+    - - 5.0
+      - 2.65
+      - 0.002
+    - - 10.0
+      - 2.6
+      - 0.001
+- name: CdSe-const
+  original_name: CdSe-const
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 2.45
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: КРС-5
+  original_name: КРС-5
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: CdSe
+  original_name: CdSe
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: HfO2
+  original_name: HfO2
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.0
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: YF3-пленка
+  original_name: YF3-пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.6
+      - 1.45
+      - 0.0
+    - - 1.0
+      - 1.42
+      - 0.0
+    - - 2.0
+      - 1.4
+      - 0.001
+    - - 2.4
+      - 1.4
+      - 0.005
+    - - 2.5
+      - 1.4
+      - 0.01
+    - - 3.0
+      - 1.4
+      - 0.05
+    - - 3.5
+      - 1.38
+      - 0.03
+    - - 4.0
+      - 1.38
+      - 0.003
+    - - 5.0
+      - 1.37
+      - 0.003
+    - - 10.0
+      - 1.35
+      - 0.005
+    - - 12.0
+      - 1.33
+      - 0.01
+    - - 14.0
+      - 1.31
+      - 0.02
+    - - 16.0
+      - 1.3
+      - 0.03
+    - - 20.0
+      - 1.3
+      - 0.1
+- name: SiO кристалл
+  original_name: SiO кристалл
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.7
+      - 0.0
+    - - 3.0
+      - 1.65
+      - 0.0
+    - - 6.0
+      - 1.55
+      - 0.0
+    - - 8.0
+      - 1.3
+      - 0.0
+    - - 8.5
+      - 1.0
+      - 0.25
+    - - 9.0
+      - 0.9
+      - 0.7
+    - - 10.0
+      - 2.0
+      - 1.4
+    - - 12.0
+      - 2.0
+      - 0.16
+    - - 15.0
+      - 1.8
+      - 0.05
+- name: LiF mono
+  original_name: LiF mono
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.2
+      - 1.45
+      - 0.0
+    - - 0.5
+      - 1.394
+      - 0.0
+    - - 1.0
+      - 1.387
+      - 0.0
+    - - 3.0
+      - 1.37
+      - 0.0
+    - - 5.0
+      - 1.33
+      - 0.0
+    - - 7.0
+      - 1.25
+      - 0.001
+    - - 8.0
+      - 1.21
+      - 0.01
+    - - 9.0
+      - 1.16
+      - 0.03
+- name: KRS-5 0.5-20 um
+  original_name: KRS-5 0.5-20 um
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - Монокристалл из каталога LOT
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 2.9
+      - 50.0
+    - - 0.45
+      - 2.8
+      - 10.0
+    - - 0.5
+      - 2.73
+      - 5.0
+    - - 0.55
+      - 2.7
+      - 1.0
+    - - 0.6
+      - 2.67
+      - 0.1
+    - - 1.0
+      - 2.45
+      - 0.0
+    - - 7.0
+      - 2.376
+      - 0.0
+    - - 8.0
+      - 2.375
+      - 0.0
+    - - 10.0
+      - 2.371
+      - 0.0
+    - - 15.0
+      - 2.358
+      - 0.0
+    - - 20.0
+      - 2.341
+      - 0.2
+    - - 25.0
+      - 2.3
+      - 1.0
+    - - 30.0
+      - 2.289
+      - 3.0
+    - - 40.0
+      - 2.2
+      - 10.0
+- name: '2'
+  original_name: '2'
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.0
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: '1.2'
+  original_name: '1.2'
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.2
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: '1.3'
+  original_name: '1.3'
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.3
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: '1.35'
+  original_name: '1.35'
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.35
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: '1.4'
+  original_name: '1.4'
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: ZnSe -пленка
+  original_name: ZnSe -пленка
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 2.55
+      - 0.3
+    - - 0.5
+      - 2.53
+      - 0.05
+    - - 0.6
+      - 2.5
+      - 0.003
+    - - 1.0
+      - 2.48
+      - 0.0
+    - - 2.0
+      - 2.43
+      - 0.0
+    - - 5.0
+      - 2.42
+      - 0.0
+    - - 20.0
+      - 2.25
+      - 0.0
+    - - 25.0
+      - 2.2
+      - 0.005
+    - - 30.0
+      - 2.1
+      - 0.01
+    - - 35.0
+      - 1.8
+      - 0.1
+    - - 40.0
+      - 0.7
+      - 0.4
+    - - 45.0
+      - 0.7
+      - 2.6
+    - - 48.0
+      - 1.0
+      - 3.0
+    - - 50.0
+      - 1.9
+      - 2.5
+- name: Родий
+  original_name: Родий
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 0.84
+      - 3.9
+    - - 0.5
+      - 1.09
+      - 4.2
+    - - 0.6
+      - 1.4
+      - 4.6
+    - - 0.8
+      - 2.0
+      - 6.4
+    - - 1.0
+      - 2.3
+      - 6.8
+- name: алмаз
+  original_name: алмаз
+  source: *id001
+  sources:
+  - format: Material.dat
+    year: '2010'
+    label: main
+    sha256: bd3c4ac65b17d54cc9da572e1af3f629338f68258f7173fe24b3c8e4c6bd7b28
+  optical_constants:
+    n: 2.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Селенид цинка [archive 2006]
+  original_name: Селенид цинка
+  source: &id002
+    format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.4
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.45
+      - 2.6
+      - 0.05
+    - - 0.5
+      - 2.55
+      - 0.005
+    - - 0.55
+      - 2.53
+      - 0.003
+    - - 0.6
+      - 2.52
+      - 0.002
+    - - 0.7
+      - 2.5
+      - 0.001
+    - - 1.0
+      - 2.43
+      - 0.001
+    - - 2.0
+      - 2.4
+      - 0.001
+    - - 5.0
+      - 2.4
+      - 0.001
+    - - 10.0
+      - 2.38
+      - 0.002
+    - - 15.0
+      - 2.36
+      - 0.002
+- name: BaF2-пленка [archive 2006]
+  original_name: BaF2-пленка
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.6
+      - 1.45
+      - 0.0
+    - - 1.0
+      - 1.42
+      - 0.0
+    - - 2.0
+      - 1.4
+      - 0.001
+    - - 2.4
+      - 1.4
+      - 0.005
+    - - 2.5
+      - 1.4
+      - 0.01
+    - - 3.0
+      - 1.4
+      - 0.05
+    - - 3.5
+      - 1.38
+      - 0.03
+    - - 4.0
+      - 1.38
+      - 0.003
+    - - 5.0
+      - 1.37
+      - 0.003
+    - - 10.0
+      - 1.35
+      - 0.005
+    - - 12.0
+      - 1.33
+      - 0.01
+    - - 14.0
+      - 1.31
+      - 0.02
+    - - 16.0
+      - 1.3
+      - 0.03
+    - - 20.0
+      - 1.3
+      - 0.1
+- name: PbTel-пленка [archive 2006]
+  original_name: PbTel-пленка
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 4.5
+    k: 0.005
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.4
+      - 0.8
+    - - 2.0
+      - 4.4
+      - 0.5
+    - - 2.5
+      - 4.4
+      - 0.3
+    - - 2.75
+      - 4.4
+      - 0.15
+    - - 3.0
+      - 4.45
+      - 0.1
+    - - 3.3
+      - 4.5
+      - 0.05
+    - - 3.6
+      - 4.5
+      - 0.02
+    - - 4.0
+      - 4.5
+      - 0.005
+    - - 10.0
+      - 4.5
+      - 0.006
+    - - 15.0
+      - 4.5
+      - 0.02
+    - - 20.0
+      - 4.5
+      - 0.05
+- name: PbTe-const [archive 2006]
+  original_name: PbTe-const
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 4.5
+    k: 0.005
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Al [archive 2006]
+  original_name: Al
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.75
+      - 8.5
+    - - 2.0
+      - 2.5
+      - 16.0
+    - - 5.0
+      - 10.0
+      - 40.0
+    - - 10.0
+      - 26.0
+      - 65.0
+- name: SiO
+  original_name: SiO
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.8
+    k: 0.002
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.8
+      - 0.005
+    - - 2.0
+      - 1.7
+      - 0.001
+    - - 3.0
+      - 1.7
+      - 0.1
+    - - 4.0
+      - 1.7
+      - 0.01
+    - - 7.0
+      - 1.4
+      - 0.002
+    - - 9.0
+      - 1.0
+      - 0.7
+    - - 10.0
+      - 1.9
+      - 1.38
+    - - 10.6
+      - 2.8
+      - 1.0
+    - - 11.0
+      - 2.8
+      - 0.4
+    - - 12.0
+      - 2.0
+      - 0.2
+- name: медь [archive 2006]
+  original_name: медь
+  source: *id002
+  sources:
+  - format: Material.dat
+    year: '2006'
+    label: english_archive
+    sha256: f9dbb81f36ae5a04c191dc2c3c1580f7d339ea65c17e0aea57a0345902878de0
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 0.9
+      - 2.4
+    - - 0.6
+      - 1.9
+      - 2.8
+    - - 0.7
+      - 0.15
+      - 4.0
+    - - 0.75
+      - 0.16
+      - 4.4
+    - - 0.8
+      - 0.17
+      - 4.8
+    - - 1.0
+      - 0.2
+      - 6.2
+    - - 1.7
+      - 0.6
+      - 10.0
+    - - 3.0
+      - 1.2
+      - 17.0
+    - - 7.0
+      - 5.0
+      - 40.0
+    - - 10.0
+      - 11.0
+      - 60.0
+    - - 12.0
+      - 15.0
+      - 70.0
+- name: GeTe
+  original_name: GeTe
+  source: &id003
+    format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 3.48
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 3.5
+      - 1.0
+    - - 2.0
+      - 3.5
+      - 0.1
+    - - 3.0
+      - 3.5
+      - 0.01
+    - - 10.0
+      - 3.5
+      - 0.01
+    - - 15.0
+      - 3.5
+      - 0.02
+- name: кварц [archive 2000]
+  original_name: кварц
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.47
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: As2S3 [archive 2000]
+  original_name: As2S3
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.3
+    k: 0.002
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 2.65
+      - 0.05
+    - - 0.75
+      - 2.55
+      - 0.01
+    - - 1.0
+      - 2.48
+      - 0.002
+    - - 2.0
+      - 2.43
+      - 0.002
+    - - 5.0
+      - 2.41
+      - 0.002
+    - - 10.0
+      - 2.38
+      - 0.002
+- name: As2Se3
+  original_name: As2Se3
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.65
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 2.92
+      - 0.0
+    - - 2.0
+      - 2.81
+      - 0.0
+    - - 5.0
+      - 2.78
+      - 0.0
+    - - 10.0
+      - 2.76
+      - 0.0
+- name: BaF2-пленка [archive 2000]
+  original_name: BaF2-пленка
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.42
+      - 0.0
+    - - 2.0
+      - 1.4
+      - 0.002
+    - - 2.4
+      - 1.4
+      - 0.005
+    - - 2.5
+      - 1.4
+      - 0.01
+    - - 3.0
+      - 1.4
+      - 0.05
+    - - 3.5
+      - 1.38
+      - 0.01
+    - - 4.0
+      - 1.38
+      - 0.005
+    - - 5.0
+      - 1.37
+      - 0.003
+    - - 10.0
+      - 1.35
+      - 0.002
+    - - 14.0
+      - 1.33
+      - 0.005
+- name: Ge [archive 2000]
+  original_name: Ge
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 4.0
+    k: 0.002
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 2.0
+      - 4.12
+      - 0.0
+    - - 5.0
+      - 4.0
+      - 0.0
+    - - 10.0
+      - 4.0
+      - 0.0
+    - - 15.0
+      - 4.0
+      - 0.0
+- name: CaF2 [archive 2000]
+  original_name: CaF2
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.43
+      - 0.0
+    - - 2.0
+      - 1.3
+      - 0.0
+    - - 5.0
+      - 1.3
+      - 0.0
+    - - 10.0
+      - 1.2
+      - 0.0
+- name: PbTel-пленка [archive 2000]
+  original_name: PbTel-пленка
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 4.5
+    k: 0.005
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 4.3
+      - 0.8
+    - - 2.0
+      - 4.3
+      - 0.5
+    - - 2.5
+      - 4.35
+      - 0.3
+    - - 2.75
+      - 4.4
+      - 0.1
+    - - 3.0
+      - 4.45
+      - 0.03
+    - - 3.3
+      - 4.5
+      - 0.01
+    - - 3.6
+      - 4.5
+      - 0.007
+    - - 4.0
+      - 4.5
+      - 0.005
+    - - 10.0
+      - 4.5
+      - 0.005
+    - - 15.0
+      - 4.5
+      - 0.01
+    - - 20.0
+      - 4.5
+      - 0.05
+- name: PbTel-5
+  original_name: PbTel-5
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 2.0
+      - 4.8
+      - 0.3
+    - - 2.5
+      - 4.8
+      - 0.1
+    - - 2.7
+      - 4.8
+      - 0.05
+    - - 2.85
+      - 4.8
+      - 0.01
+    - - 3.0
+      - 4.8
+      - 0.005
+    - - 4.0
+      - 4.8
+      - 0.002
+    - - 5.0
+      - 4.8
+      - 0.002
+    - - 10.0
+      - 4.8
+      - 0.002
+- name: Au0.5-12 [archive 2000]
+  original_name: Au0.5-12
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 0.8
+      - 1.8
+    - - 0.55
+      - 0.35
+      - 2.6
+    - - 0.6
+      - 0.2
+      - 3.2
+    - - 0.65
+      - 0.17
+      - 3.7
+    - - 1.0
+      - 0.31
+      - 5.6
+    - - 2.0
+      - 0.55
+      - 13.9
+    - - 3.0
+      - 1.17
+      - 21.0
+    - - 5.0
+      - 3.3
+      - 35.0
+    - - 8.0
+      - 7.8
+      - 54.0
+    - - 10.0
+      - 11.5
+      - 67.5
+- name: Ag0.8-12
+  original_name: Ag0.8-12
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 11.0
+    k: 69.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.8
+      - 0.1
+      - 5.45
+    - - 0.95
+      - 0.11
+      - 6.6
+    - - 1.5
+      - 0.45
+      - 9.0
+    - - 2.0
+      - 0.65
+      - 12.0
+    - - 4.0
+      - 1.9
+      - 28.0
+    - - 6.0
+      - 4.2
+      - 42.0
+    - - 8.0
+      - 7.1
+      - 55.0
+    - - 10.0
+      - 10.0
+      - 65.0
+    - - 12.0
+      - 14.5
+      - 75.0
+- name: MgF2
+  original_name: MgF2
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.37
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: Al2O3 [archive 2000]
+  original_name: Al2O3
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.72
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 1.0
+      - 1.7
+      - 0.0
+    - - 8.0
+      - 1.2
+      - 0.01
+    - - 10.0
+      - 0.7
+      - 0.05
+    - - 12.0
+      - 0.6
+      - 0.1
+- name: ZnS-пленка [archive 2000]
+  original_name: ZnS-пленка
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.2
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 2.35
+      - 0.01
+    - - 0.5
+      - 2.3
+      - 0.001
+    - - 0.75
+      - 2.18
+      - 0.001
+    - - 2.0
+      - 2.12
+      - 0.001
+    - - 10.0
+      - 2.05
+      - 0.002
+- name: As2Se3-пленка [archive 2000]
+  original_name: As2Se3-пленка
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments: []
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.5
+      - 2.95
+      - 0.6
+    - - 0.6
+      - 2.9
+      - 0.25
+    - - 0.7
+      - 2.85
+      - 0.02
+    - - 0.8
+      - 2.83
+      - 0.002
+    - - 1.0
+      - 2.8
+      - 0.001
+    - - 5.0
+      - 2.65
+      - 0.001
+    - - 10.0
+      - 2.6
+      - 0.001
+- name: As2S3-пленка [archive 2000]
+  original_name: As2S3-пленка
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.0
+    k: 0.0
+  comments:
+  - ''
+  data:
+    type: tabulated nk
+    wavelength_unit: um
+    values:
+    - - 0.4
+      - 2.65
+      - 0.1
+    - - 0.5
+      - 2.55
+      - 0.02
+    - - 0.7
+      - 2.5
+      - 0.002
+    - - 1.0
+      - 2.43
+      - 0.002
+    - - 2.0
+      - 2.4
+      - 0.002
+    - - 5.0
+      - 2.4
+      - 0.002
+    - - 10.0
+      - 2.38
+      - 0.002
+    - - 15.0
+      - 2.36
+      - 0.002
+- name: ZnSe-const [archive 2000]
+  original_name: ZnSe-const
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 2.5
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: BaF2-const [archive 2000]
+  original_name: BaF2-const
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.4
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []
+- name: MgF2-const [archive 2000]
+  original_name: MgF2-const
+  source: *id003
+  sources:
+  - format: Material.dat
+    year: '2000'
+    label: historical_archive
+    sha256: 7221940417302c0fd09eaff56f41d97859b48a47d649fbec8cded0f0050a21e8
+  optical_constants:
+    n: 1.37
+    k: 0.0
+  comments: []
+  data:
+    type: constant nk
+    wavelength_unit: um
+    values: []

@@ -28,6 +28,7 @@ from film_optics.core.spectrum import build_films_table, compute_dan_spectrum
 from film_optics.i18n import tr
 from film_optics.importers.dan import parse_dan
 from film_optics.importers.material_dat import load_material_dat
+from film_optics.importers.yaml_materials import load_legacy_materials_yaml
 from film_optics.materials.optical_material import OpticalMaterial
 from film_optics.optimization.local import optimize_thicknesses
 from film_optics.simulation.monte_carlo import run_monte_carlo
@@ -88,6 +89,11 @@ class FilmOpticsWindow(QMainWindow):
         self.material_button = QPushButton()
         self.material_button.clicked.connect(self.load_materials)
         layout.addWidget(self.material_button)
+
+        self.yaml_material_button = QPushButton()
+        self.yaml_material_button.clicked.connect(self.load_yaml_materials)
+        layout.addWidget(self.yaml_material_button)
+
         self.material_table = QTableWidget(0, 4)
         self.material_table.setHorizontalHeaderLabels(
             ["Material", "n", "k", "Table points"]
@@ -169,6 +175,9 @@ class FilmOpticsWindow(QMainWindow):
         self.tabs.setTabText(1, tr(self.lang, "tab_spectrum"))
         self.tabs.setTabText(2, tr(self.lang, "tab_stability"))
         self.material_button.setText(tr(self.lang, "btn_load_mat"))
+        self.yaml_material_button.setText(
+            "Load YAML..." if self.lang == "en" else "Загрузить YAML..."
+        )
         self.project_button.setText(tr(self.lang, "btn_load_dan"))
         self.optimize_button.setText(tr(self.lang, "btn_optimize"))
         self.mc_button.setText(tr(self.lang, "btn_run_mc"))
@@ -214,6 +223,37 @@ class FilmOpticsWindow(QMainWindow):
                         row, col, QTableWidgetItem(str(value))
                     )
             self.status.setText(f"Loaded {len(records)} materials")
+        except (OSError, ValueError, KeyError) as exc:
+            self.show_error(exc)
+
+    def load_yaml_materials(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            "YAML materials database",
+            "",
+            "YAML files (*.yaml *.yml);;All files (*)",
+        )
+        if not path:
+            return
+
+        try:
+            records = load_legacy_materials_yaml(Path(path))
+            self.materials = {r.name: OpticalMaterial(r) for r in records}
+            self.material_table.setRowCount(len(records))
+
+            for row, record in enumerate(records):
+                values = [
+                    record.name,
+                    record.const_n,
+                    record.const_k,
+                    len(record.table),
+                ]
+                for col, value in enumerate(values):
+                    self.material_table.setItem(
+                        row, col, QTableWidgetItem(str(value))
+                    )
+
+            self.status.setText(f"Loaded {len(records)} materials from YAML")
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 

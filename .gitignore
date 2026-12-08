@@ -13,3 +13,5 @@ build/
 !.env.example
 *.dat
 *.dan
+reports/dan-inventory.csv
+reports/dan-format-audit.csv

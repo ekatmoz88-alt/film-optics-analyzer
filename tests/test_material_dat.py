@@ -70,9 +70,9 @@ def test_parse_rejects_trailing_bytes():
 
 def test_parse_real_material_dat_files():
     candidates = [
-        Path("/media/kate/B2F7-91F7/Material.dat"),
-        Path("/media/kate/B2F7-91F7/FilmMgr/Material.dat"),
-        Path("/home/kate/Документы/Катя/Мои бумаги/домашние материалы/Material.dat"),
+        Path("/tmp/film-optics-test/Material.dat"),
+        Path("/tmp/film-optics-test/FilmMgr/Material.dat"),
+        Path("/tmp/film-optics-test/home-materials/Material.dat"),
     ]
     existing = [p for p in candidates if p.exists()]
     if not existing:

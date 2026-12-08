@@ -9,6 +9,7 @@ from numpy.typing import NDArray
 from film_optics.core.transfer_matrix import Polarization, rt_energy
 from film_optics.importers.dan import DanProject
 from film_optics.materials.dispersion import interpolate_dispersion
+from film_optics.materials.material_lookup import resolve_material_key
 from film_optics.materials.optical_material import OpticalMaterial
 
 
@@ -48,10 +49,15 @@ def resolve_plus_ik(
     except ValueError:
         pass
 
-    if materials is None or cleaned not in materials:
+    material_key = (
+        resolve_material_key(cleaned, materials)
+        if materials is not None
+        else None
+    )
+    if material_key is None:
         raise KeyError(f"Material '{material_spec}' not found in materials mapping")
 
-    rec = materials[cleaned].record
+    rec = materials[material_key].record
     if not rec.table:
         return complex(rec.const_n, rec.const_k)
 

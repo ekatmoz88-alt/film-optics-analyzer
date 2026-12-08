@@ -38,7 +38,7 @@ jobs:
         run: ruff check src tests
 
       - name: Run tests
-        run: pytest
+        run: pytest -v
 
       - name: Compile Python sources
         run: python -m compileall -q src scripts
