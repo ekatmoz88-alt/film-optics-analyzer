@@ -48,6 +48,10 @@ python3 -m venv .venv
 .venv/bin/ruff check src tests
 ```
 
+## Непрерывная интеграция (CI)
+
+GitHub Actions запускает Ruff, набор автоматических тестов и проверку компиляции исходного кода Python для версий 3.11 и 3.12 при отправке изменений в `main` и создании pull request в эту ветку. Успешный удалённый запуск подтверждён: [CI run #6](https://github.com/ekatmoz88-alt/film-optics-analyzer/actions/runs/48145429931) завершился успешно для коммита `cc43800`.
+
 ## Запуск
 
 ```bash
