@@ -43,3 +43,11 @@ python3 -m venv .venv
 - **Эталонная сверка с FilmMgr:** полное совпадение расчётного спектра $R(\%)$ и $T(\%)$ на всех 99 точках диапазона $8000\text{–}25000\text{ см}^{-1}$ с архивным расчётом `reference-data/expected-results/22.txt` (в пределах точности округления экспорта $\le 0.0015\%$).
 - **Контур CI (`.github/workflows/ci.yml`):** при каждом `push` и `pull_request` проверяются линтер `ruff`, 55 тестов ядра и импортёров (Python 3.11 и 3.12), а также headless-тест графического интерфейса `PySide6` (`QT_QPA_PLATFORM=offscreen`).
 - **Автоматическая сборка релизов (`.github/workflows/release.yml`):** при публикации тега `v*` собираются Python-пакеты (`wheel`/`sdist`) и автономные исполняемые файлы GUI для Linux и Windows с публикацией в **GitHub Releases**.
+
+## Ссылки на продукт
+
+- [Исходный код на GitHub](https://github.com/ekatmoz88-alt/film-optics-analyzer).
+- [Скачать релиз v1.0.0](https://github.com/ekatmoz88-alt/film-optics-analyzer/releases/tag/v1.0.0).
+- [Документация](README.ru.md) и [описание архитектуры](ARCHITECTURE.md).
+- [Примеры расчётов](https://github.com/ekatmoz88-alt/film-optics-analyzer/tree/main/examples/cases).
+- [Технические тесты и результаты CI](https://github.com/ekatmoz88-alt/film-optics-analyzer/actions/workflows/ci.yml).
