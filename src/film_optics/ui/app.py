@@ -32,6 +32,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from film_optics.analytics import capture_event, get_posthog_client, log_event
 from film_optics.analysis.quality import QualityTarget
 from film_optics.analysis.sensitivity import compute_quality_derivatives
 from film_optics.core.spectrum import (
@@ -663,6 +664,10 @@ class FilmOpticsWindow(QMainWindow):
             self.status.setText(
                 f"Loaded {len(self.materials)} materials from {default_yaml.name}"
             )
+            capture_event(
+                "materials_loaded",
+                {"source": "builtin_yaml", "material_count": len(self.materials)},
+            )
         except (OSError, ValueError) as exc:
             self.show_error(exc)
 
@@ -683,6 +688,14 @@ class FilmOpticsWindow(QMainWindow):
             self.status.setText(
                 f"Imported {len(records)} RefractiveIndex.INFO material(s) (total: {len(self.materials)})"
             )
+            capture_event(
+                "materials_loaded",
+                {
+                    "source": "refractiveindex_info",
+                    "imported_count": len(records),
+                    "material_count": len(self.materials),
+                },
+            )
         except (OSError, ValueError) as exc:
             self.show_error(exc)
 
@@ -697,6 +710,10 @@ class FilmOpticsWindow(QMainWindow):
             self.materials = {r.name: OpticalMaterial(r) for r in records}
             self._refresh_material_table()
             self.status.setText(f"Loaded {len(self.materials)} materials")
+            capture_event(
+                "materials_loaded",
+                {"source": "material_dat", "material_count": len(self.materials)},
+            )
         except (OSError, ValueError) as exc:
             self.show_error(exc)
 
@@ -711,6 +728,10 @@ class FilmOpticsWindow(QMainWindow):
             self.materials = {r.name: OpticalMaterial(r) for r in records}
             self._refresh_material_table()
             self.status.setText(f"Loaded {len(self.materials)} materials")
+            capture_event(
+                "materials_loaded",
+                {"source": "yaml_file", "material_count": len(self.materials)},
+            )
         except (OSError, ValueError) as exc:
             self.show_error(exc)
 
@@ -736,6 +757,10 @@ class FilmOpticsWindow(QMainWindow):
             return
         try:
             self._open_dan_path(Path(path))
+            capture_event(
+                "project_loaded",
+                {"source": "file", "layer_count": len(self.require_project().layers)},
+            )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -746,6 +771,10 @@ class FilmOpticsWindow(QMainWindow):
             return
         try:
             self._open_dan_path(demo_path)
+            capture_event(
+                "project_loaded",
+                {"source": "demo", "layer_count": len(self.require_project().layers)},
+            )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -797,6 +826,10 @@ class FilmOpticsWindow(QMainWindow):
             self.baseline_spectrum = None
             self.opt_summary.setVisible(False)
             self.calculate_spectrum()
+            capture_event(
+                "layer_added",
+                {"quarter_waves": qw_val, "layer_count": len(self.project.layers)},
+            )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -818,6 +851,7 @@ class FilmOpticsWindow(QMainWindow):
             self.baseline_spectrum = None
             self.opt_summary.setVisible(False)
             self.calculate_spectrum()
+            capture_event("layer_removed", {"layer_count": len(updated_layers)})
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -941,6 +975,7 @@ class FilmOpticsWindow(QMainWindow):
                     abs_val = max(0.0, 100.0 - float(r_val) - float(t_val))
                     writer.writerow([f"{wl:.6f}", f"{nu:.3f}", f"{r_val:.4f}", f"{t_val:.4f}", f"{abs_val:.4f}"])
             self.status.setText(f"Exported CSV: {Path(path).name}")
+            capture_event("spectrum_exported_csv", {"point_count": len(spec.wavelengths_um)})
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -972,6 +1007,18 @@ class FilmOpticsWindow(QMainWindow):
             self.opt_summary.setVisible(True)
             self.result.setText(summary)
             self.status.setText(summary)
+            capture_event(
+                "optimization_completed",
+                {
+                    "source": "gui",
+                    "target": "R" if self.current_target() == QualityTarget.REFLECTION else "T",
+                    "layer_count": len(project.layers),
+                    "initial_quality": float(result.initial_quality),
+                    "final_quality": float(result.final_quality),
+                    "iterations": int(result.iterations),
+                    "success": bool(result.success),
+                },
+            )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -998,6 +1045,15 @@ class FilmOpticsWindow(QMainWindow):
                 f"Q0 = {result.q0:.5g}  |  "
                 f"Non-optimality = {result.local_nonoptimality:.5g}  |  "
                 f"Stability index = {result.stability_index:.5g}"
+            )
+            capture_event(
+                "derivatives_calculated",
+                {
+                    "target": "R" if self.current_target() == QualityTarget.REFLECTION else "T",
+                    "layer_count": len(result.first_derivatives),
+                    "q0": float(result.q0),
+                    "stability_index": float(result.stability_index),
+                },
             )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
@@ -1053,6 +1109,17 @@ class FilmOpticsWindow(QMainWindow):
                 f"std = {result.q_std:.5g}  |  "
                 f"range = [{result.q_min:.5g}, {result.q_max:.5g}]"
             )
+            capture_event(
+                "monte_carlo_completed",
+                {
+                    "source": "gui",
+                    "target": "R" if self.current_target() == QualityTarget.REFLECTION else "T",
+                    "sigma_um": float(self.sigma.value()),
+                    "attempts": int(self.attempts.value()),
+                    "q_mean": float(result.q_mean),
+                    "q_std": float(result.q_std),
+                },
+            )
         except (OSError, ValueError, KeyError) as exc:
             self.show_error(exc)
 
@@ -1061,6 +1128,8 @@ class FilmOpticsWindow(QMainWindow):
 
 
 def main() -> int:
+    get_posthog_client()
+    log_event("Desktop app started")
     app = QApplication(sys.argv)
     window = FilmOpticsWindow()
     window.resize(1220, 860)

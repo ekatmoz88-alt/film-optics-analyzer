@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from film_optics.analytics import capture_event, get_posthog_client, log_event
 from film_optics.analysis.quality import QualityTarget
 from film_optics.analysis.sensitivity import compute_quality_derivatives
 from film_optics.core.spectrum import compute_dan_spectrum
@@ -33,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    get_posthog_client()
     materials_path = Path(args.materials)
     if materials_path.suffix.lower() in (".yaml", ".yml"):
         records = load_legacy_materials_yaml(materials_path)
@@ -54,10 +56,44 @@ def main(argv: list[str] | None = None) -> int:
         print(f"R avg={spec.reflectance_pct.mean():.2f}%, T avg={spec.transmittance_pct.mean():.2f}% | Q0={derivs.q0:.4f}")
         print(f"Non-optimality={derivs.local_nonoptimality:.4e} | Stability index={derivs.stability_index:.4e}")
 
+    log_event(
+        "CLI analysis completed",
+        layer_count=len(proj.layers),
+        target=args.target,
+        optimize=bool(args.optimize),
+    )
+    capture_event(
+        "cli_analysis_run",
+        {
+            "layer_count": len(proj.layers),
+            "target": args.target,
+            "lang": args.lang,
+            "optimize": bool(args.optimize),
+            "monte_carlo": args.mc_sigma is not None,
+            "q0": float(derivs.q0),
+        },
+    )
+
     if args.optimize:
         opt = optimize_thicknesses(proj, mats, target=target, goal_percent=args.goal)
         label = "Оптимизация Q" if args.lang == "ru" else "Optimized Q"
         print(f"{label}: {opt.initial_quality:.4f} -> {opt.final_quality:.4f} (iter={opt.iterations})")
+        log_event(
+            "CLI optimization completed",
+            iterations=int(opt.iterations),
+            final_quality=float(opt.final_quality),
+        )
+        capture_event(
+            "optimization_completed",
+            {
+                "source": "cli",
+                "target": args.target,
+                "layer_count": len(proj.layers),
+                "initial_quality": float(opt.initial_quality),
+                "final_quality": float(opt.final_quality),
+                "iterations": int(opt.iterations),
+            },
+        )
 
     if args.mc_sigma is not None:
         mc = run_monte_carlo(
@@ -65,6 +101,17 @@ def main(argv: list[str] | None = None) -> int:
             target=target, goal_percent=args.goal, seed=args.seed,
         )
         print(f"Monte Carlo Q: mean={mc.q_mean:.4f}, std={mc.q_std:.4f}, range=[{mc.q_min:.4f}, {mc.q_max:.4f}]")
+        capture_event(
+            "monte_carlo_completed",
+            {
+                "source": "cli",
+                "target": args.target,
+                "sigma_um": float(args.mc_sigma),
+                "attempts": int(args.mc_attempts),
+                "q_mean": float(mc.q_mean),
+                "q_std": float(mc.q_std),
+            },
+        )
     return 0
 
 
